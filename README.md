@@ -18,6 +18,12 @@ uvx --link-mode copy --from https://github.com/chadstthomas-svg/MicroManager/rel
 
 The first launch gets the server from **GitHub Releases** and installs Python dependencies. The first demo or eligible score downloads just [Router.json](https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/Router.json) from **Hugging Face**, checks SHA-256 and caches it. Public downloads need no API key. The model is 669 bytes. The Python runtime, server and libraries are larger.
 
+## Download the model without the server
+
+[Starter ZIP](https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/MicroManager-PPTX.zip?download=true) · [Original JSON](https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/Router.json?download=true) · [ONNX](https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/MicroManager-PPTX.onnx?download=true) · [Configuration and checksums](https://huggingface.co/tablinum/MicroManager-PPTX/blob/main/config.json)
+
+Unzip the starter package and run `python run_example.py` for the dependency-free JSON demo. To use the ONNX version, install NumPy and ONNX Runtime and run `python run_example.py --onnx`. Both versions matched on all 2,310 held-out observations. This checks that the conversion preserves predictions. The MCP uses the JSON version.
+
 ## Choose your client
 
 Install **once per client**. Pick a plugin, command or settings file. Start a new session after setup and ask “Run the MicroManager demo and explain the next step.”
