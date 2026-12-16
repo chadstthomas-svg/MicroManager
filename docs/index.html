@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try the 669-byte MicroManager-PPTX review model or compare two PowerPoint decks privately in your browser. No installation required.">
+<meta name="theme-color" content="#08152c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://huggingface.co https://*.hf.co https://*.xethub.hf.co; connect-src 'self' https://huggingface.co https://*.hf.co https://*.xethub.hf.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>MicroManager-PPTX · PowerPoint review lab | Tablinum</title>
+<link rel="icon" href="assets/star.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a href="./" class="brand"><img src="assets/star.svg" alt="" width="35" height="35">Tablinum</a>
+<nav><a href="#benchmarks">Benchmarks</a><a href="https://huggingface.co/tablinum/MicroManager-PPTX">Hugging Face ↗</a><a href="https://github.com/chadstthomas-svg/MicroManager">GitHub ↗</a></nav>
+<a class="install" href="https://github.com/chadstthomas-svg/MicroManager#installation">Install MCP ↗</a>
+</div></header>
+<main>
+<section class="hero">
+<div class="wrap">
+<div class="kicker">POWERPOINT REVIEW LAB</div>
+<h1>MicroManager<span>-PPTX</span></h1>
+<p>See how a 669-byte decision tree reviews a slide change, or compare two versions of your own deck.</p>
+<div class="buttons"><a class="btn gold" id="start" href="#lab"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v16l13-8z"/></svg>Run live demo</a><a class="btn ghost" href="#lab" id="own">Check my files <span>↓</span></a></div>
+</div>
+</section>
+<section class="wrap lab" id="lab">
+<div class="modes" role="group" aria-label="Choose a tool">
+<button id="modeltab" aria-pressed="true" aria-controls="model">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4m-7 4v-4h14v4"/><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg> Model demo</button>
+<button id="filetab" aria-pressed="false" aria-controls="files">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10M7 13V9m5 4V6m5 7v-3"/></svg> Check your slides</button>
+<span class="private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Runs in your browser</span>
+</div>
+<noscript>Enable JavaScript to score observations and check presentation files locally.</noscript>
+<div id="model" class="grid">
+<div class="input">
+<div class="eyebrow">01 &nbsp; / &nbsp; Observation</div>
+<h2>What changed on the slide?</h2>
+<p>Choose a case to run the model or test a rule. Each case supplies measurements from two views of the slide.</p>
+<label for="case">Sample case</label>
+<select id="case">
+<option value="picture">Picture change · signals say wait</option>
+<option value="text">Text change · stable slide</option>
+<option value="chart">Chart change · uncertain vote</option>
+<option value="missing">Missing source · defer</option>
+<option value="moving">Moving slide · abstain</option>
+<option value="custom">Use my own observation JSON</option>
+</select>
+<div id="fields">
+<div class="metrics"><div><small>Changed pixels</small><b id="pixels"></b></div><div><small>Wide signal</small><b id="wide"></b></div><div><small>Detail signal</small><b id="detail"></b></div></div>
+<p id="casenote" class="note"></p></div>
+<details id="edit"><summary>View or edit observation JSON</summary>
+<p class="note">For a real vote, use measurements from a compatible visual pipeline. <a href="https://github.com/chadstthomas-svg/MicroManager#what-actually-runs">Input guide ↗</a></p>
+<textarea id="json" rows="11" aria-label="Observation JSON" maxlength="6000" spellcheck="false"></textarea>
+</details>
+<div class="buttons"><button class="btn dark" id="run">Run observation <span>→</span></button><button class="plain" id="reset">Reset</button></div>
+</div>
+<div class="output" id="output">
+<div class="eyebrow">02 &nbsp; / &nbsp; Decision</div>
+<div id="verdict" aria-live="polite"></div>
+</div></div>
+<div id="files" hidden>
+<div class="grid">
+<div class="input">
+<div class="eyebrow">01 &nbsp; / &nbsp; PowerPoint files</div>
+<h2>Check a deck or compare two</h2>
+<p>Choose a draft to find hidden slides and slides without direct text. Add an approved version to see what changed.</p>
+<label class="file">Draft <input id="draft" type="file" accept=".pptx"></label>
+<label class="file">Approved version <span>Optional</span><input id="approved" type="file" accept=".pptx"></label>
+<div class="buttons"><button class="btn dark" id="inspect">Check files <span>→</span></button><button id="sample" class="plain">Try sample decks</button><button class="plain" id="clear">Clear</button></div>
+<p class="note">Files stay on your device. Up to 64 MB and 300 slides per deck. Use two revisions of the same presentation.</p>
+</div>
+<div class="output">
+<div class="eyebrow">02 &nbsp; / &nbsp; Structural report</div>
+<div id="results" aria-live="polite"></div>
+</div></div>
+<p class="subnote">These checks read PowerPoint XML. They don't run the visual decision tree. Verify layout, chart values, photos and text formatting in PowerPoint. Regenerated slide IDs may look like additions or removals.</p>
+</div>
+</section>
+<section id="benchmarks"><div class="wrap bench">
+<div>
+<div class="kicker">BENCHMARK &nbsp; / &nbsp; 4 DECKS</div>
+<h2>What saved five review calls?</h2>
+<p>All 128 slides passed in each run. Deferring slides without an approved source cut calls from nine to four. Adding the tree kept calls at four and used 679 more tokens than the rule alone.</p>
+<a href="https://huggingface.co/tablinum/MicroManager-PPTX#how-much-time-did-five-fewer-calls-save">See the three workflows ↗</a>
+</div>
+<div><div class="controls"><button id="tokens" aria-pressed="true">Tokens</button><button id="time" aria-pressed="false">Review time</button><button id="motion">Stop motion</button></div>
+<img id="chart" width="1500" height="680" alt="Original versus source rule plus tree" loading="lazy"></div>
+</div></section>
+</main>
+<footer class="wrap"><span>✦ &nbsp; Tablinum &nbsp; / &nbsp; MicroManager-PPTX</span><a href="https://huggingface.co/tablinum/MicroManager-PPTX#download-the-model">Download the model ↗</a><a href="https://github.com/chadstthomas-svg/MicroManager#on-demand-skills">Get the skills ↗</a></footer>
+</body></html>
