@@ -1,5 +1,9 @@
 # MicroManager-PPTX
 
+**[Try the live demo →](https://chadstthomas-svg.github.io/MicroManager/)** · **[Check your own slides →](https://chadstthomas-svg.github.io/MicroManager/#check)**
+
+Run the model on sample observations or compare two PowerPoint revisions in your browser. No installation required. Files stay on your device. File checks inspect slide structure independently of the visual model.
+
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/tokens-still.webp">
   <img src="https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/tokens.webp" width="100%" alt="MicroManager tosses gold coins into a chest. Across 128 slides, the original workflow used 177,946 tokens and the source rule plus tree used 88,499. That saved 89,447 tokens, or 50.3%.">

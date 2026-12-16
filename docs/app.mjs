@@ -113,11 +113,11 @@ async function review(isSample){
     const rows=comparison(draft,approved)
     out.replaceChildren(el('small',isSample?'Sample decks · Structural checks only':'Your files · Structural checks only'))
     out.append(el('h3',rows.length+' '+(rows.length===1?'slide':'slides')+' flagged'))
+    const counts=Object.fromEntries(['pictures','charts','tables','shapes'].map(k=>[k,[...draft.values()].reduce((a,s)=>a+s[k],0)]))
     if(approved){
       out.append(el('p','Approved · '+approved.size+' slides   /   Draft · '+draft.size+' slides'))
     }else{
-      const counts=['pictures','charts','tables','shapes'].map(k=>[...draft.values()].reduce((a,s)=>a+s[k],0)+' '+k)
-      out.append(el('p',draft.size+' slides · '+counts.join(' · ')))
+      out.append(el('p',draft.size+' slides · '+Object.entries(counts).map(([k,n])=>n+' '+k).join(' · ')))
     }
     if(rows.length){
       const scroll=el('div',undefined,'scroll'),table=el('table')
@@ -130,7 +130,7 @@ async function review(isSample){
     }else out.append(el('p',approved?'No changes detected in the checked fields.':'No hidden or text-free slides detected.'))
     const save=el('button','Download report ↓','plain')
     save.onclick=()=>{
-      const body={scope:'Structural checks only',tree_used:false,sample:isSample,draft_slides:draft.size,approved_slides:approved?.size,findings:rows}
+      const body={scope:'Structural checks only',tree_used:false,sample:isSample,draft_slides:draft.size,draft_objects:counts,approved_slides:approved?.size,findings:rows}
       const link=el('a')
       link.href=URL.createObjectURL(new Blob([JSON.stringify(body,null,2)],{type:'application/json'}))
       link.download='MicroManager-report.json'
@@ -149,6 +149,15 @@ $('sample').onclick=()=>review(true)
 $('clear').onclick=()=>{$('draft').value='';$('approved').value='';ready()}
 $('draft').onchange=$('approved').onchange=ready
 ready()
+
+function openSection(){
+  if(location.hash==='#check'||location.hash==='#demo'){
+    switchTab(location.hash==='#check')
+    $('lab').scrollIntoView()
+  }
+}
+window.addEventListener('hashchange',openSection)
+openSection()
 
 let scene='tokens',pause=matchMedia('(prefers-reduced-motion: reduce)').matches
 function chart(){

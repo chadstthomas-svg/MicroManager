@@ -21,7 +21,7 @@ nav{margin-left:auto;gap:32px}
 nav a,.install,footer,.controls{font-size:14px}
 nav a:hover,.install:hover{color:var(--gold);text-decoration:underline}
 .install{border:1px solid #f6d69885;border-radius:8px;padding:8px 16px}
-.hero{background:linear-gradient(90deg,#020b21b8 0%,#020b21a6 35%,transparent 58%),url('assets/hero.webp') center center / cover no-repeat #061333;color:#fff7e4;border-bottom:3px solid #d6a450}
+.hero{background:linear-gradient(90deg,#020b21b8 0%,#020b21c9 38%,#020b2199 48%,transparent 56%),url('assets/hero.webp') center center / cover no-repeat #061333;color:#fff7e4;border-bottom:3px solid #d6a450}
 .hero .wrap{display:flex;flex-direction:column;justify-content:center;align-items:start;min-height:clamp(360px,33.333vw,544px);padding-block:44px}
 .kicker,.eyebrow{font:bold 12px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:.16em}
 .kicker{color:var(--gold)}
