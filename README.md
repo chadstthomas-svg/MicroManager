@@ -1,6 +1,13 @@
 # MicroManager-PPTX
 
-![MicroManager presenting a slide in the lunar archive](https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/PPTX-cover.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/tokens-still.webp">
+  <img src="https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/tokens.webp" width="100%" alt="MicroManager tosses gold coins into a chest. Across 128 slides, the original workflow used 177,946 tokens and the source rule plus tree used 88,499. That saved 89,447 tokens, or 50.3%.">
+</picture>
+
+**128 slides passed. Review calls fell from 9 to 4.** In a four-deck PowerPoint test, the workflow used **89,447 fewer tokens**. One rule accounted for all five avoided calls. When an approved source was missing, the workflow deferred the slide.
+
+[Download the interactive savings report](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.1/MicroManager-savings.html) · [Raw results](https://huggingface.co/tablinum/MicroManager-PPTX/blob/main/Results.json) · [Compare the workflows](#what-saved-five-review-calls)
 
 **Which slides changed since the last approved deck?** Ask your assistant to compare two PowerPoint files, check a single deck for hidden slides, or interpret a measured visual change. The server never edits a presentation.
 
@@ -135,7 +142,26 @@ Use `/micromanager-pptx:pptx-compare` in Claude Code or `$pptx-compare` in Codex
 
 A missing source defers the decision. Motion causes abstention. Otherwise a leaf votes keep or repair. Its support is a smoothed training frequency. The wrapper recommends review for low support, no changed pixels or uncertain signals. Verify even high-support votes using native evidence.
 
-**Evidence.** Across 1,670 sourced test cases, the tree got 1,344 right. At the 0.95 cutoff it got 879 of 880 selected cases right. In a separate live test of the full research pipeline, the source rule alone reduced calls from nine to four. Adding the tree left calls at four. The downloadable structural checks are separate from that experiment. [Full evaluation](https://huggingface.co/tablinum/MicroManager-PPTX)
+## What saved five review calls?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/time-still.webp">
+  <img src="https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/time.webp" width="100%" alt="Two clock hands show review time falling from 41.67 seconds to 20.89 seconds. The combined workflow saved 20.78 seconds, or 49.9%.">
+</picture>
+
+The teal hand stops at **20.89 seconds**. The gold hand runs to **41.67 seconds**. That saves **20.78 seconds** in the review step. Each workflow ran once, so this measures one comparison, not a guaranteed speedup.
+
+| Review workflow | Calls | Total tokens | Review time | Slides passed |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 9 | 177,946 | 41.67 s | 128/128 |
+| Source rule alone | 4 | 87,820 | 21.13 s | 128/128 |
+| Source rule + tree | 4 | 88,499 | 20.89 s | 128/128 |
+
+Of the 89,447 tokens saved, **60,544 were cached inputs**, 28,665 were uncached inputs and 238 were output tokens. The change in cost depends on how each category is priced.
+
+[Download the interactive savings report](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.1/MicroManager-savings.html) · [Raw results](https://huggingface.co/tablinum/MicroManager-PPTX/blob/main/Results.json)
+
+**How the tree performed.** Across 1,670 sourced test cases, the tree got 1,344 right. At the 0.95 cutoff it got 879 of 880 selected cases right. In a separate live test of the full research pipeline, the source rule alone reduced calls from nine to four. Adding the tree left calls at four. The downloadable structural checks are separate from that experiment. [Full evaluation](https://huggingface.co/tablinum/MicroManager-PPTX)
 
 ## Troubleshooting and removal
 
