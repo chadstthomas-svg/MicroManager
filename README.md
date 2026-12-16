@@ -75,28 +75,31 @@ Or merge [opencode.json](configs/opencode.json) into your project configuration.
 
 ### ZCode
 
-Open **Settings → MCP Servers**. For a single entry, set the name to `micromanager`, choose stdio and use the command and arguments in [zcode.json](configs/zcode.json). For file-based setup, merge this into `~/.zcode/cli/config.json` or the workspace’s `.zcode/config.json`.
+1. Open **Settings → MCP Servers → New → JSON**. Select **This computer · User** for all projects.
+2. Paste the entire [JSON below](configs/zcode.json) into **Full configuration** and click **Save**. If `micromanager` already exists, edit that entry instead of adding a duplicate.
+3. Start a new task or send `/reload` in the existing one. Ask “Run micromanager_demo and explain the result.” Expect a repair vote and a recommendation to review.
 
 ```json
 {
-  "mcp": {
-    "servers": {
-      "micromanager": {
-        "command": "uvx",
-        "args": [
-          "--link-mode",
-          "copy",
-          "--from",
-          "https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.1/micromanager_pptx-0.1.1-py3-none-any.whl",
-          "micromanager-pptx"
-        ]
-      }
+  "mcpServers": {
+    "micromanager": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--link-mode",
+        "copy",
+        "--from",
+        "https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.1/micromanager_pptx-0.1.1-py3-none-any.whl",
+        "micromanager-pptx"
+      ]
     }
   }
 }
 ```
 
-Trust a workspace entry after reviewing it, then use `/reload` or start a new task. The shared `.agents/mcp.json` format is an alternative. Native ZCode entries take precedence. [ZCode reference](https://zcode.z.ai/en/docs/mcp-services)
+**Editing a file directly?** Only the native settings files use the nested `mcp.servers` format. Merge [zcode-file.json](configs/zcode-file.json) into `~/.zcode/cli/config.json` or your project's `.zcode/config.json`. Review and trust workspace entries before use. [ZCode reference](https://zcode.z.ai/en/docs/mcp-services)
+
+If you downloaded the v0.1.1 settings ZIP, use its **mcp.json** for the paste box. The ZIP’s original `zcode.json` is for direct file editing.
 
 ### Other clients
 
