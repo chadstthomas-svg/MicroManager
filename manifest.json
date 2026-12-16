@@ -1,0 +1,25 @@
+{
+  "manifest_version": "0.4",
+  "name": "micromanager-pptx",
+  "version": "0.1.0",
+  "display_name": "MicroManager for PowerPoint",
+  "description": "Compare PowerPoint decks locally and score measured slide changes with a 669-byte decision tree.",
+  "author": {
+    "name": "Tablinum"
+  },
+  "homepage": "https://github.com/chadstthomas-svg/MicroManager",
+  "server": {
+    "type": "uv",
+    "entry_point": "launch.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--frozen",
+        "--project",
+        "${__dirname}",
+        "${__dirname}/launch.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,142 @@
+# MicroManager-PPTX
+
+![MicroManager presenting a slide in the lunar archive](https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/PPTX-cover.png)
+
+**Which slides changed since the last approved deck?** Ask your assistant to compare two PowerPoint files, check a single deck for hidden slides, or interpret a measured visual change. The server never edits a presentation.
+
+[Install](#installation) · [Client settings](#choose-your-client) · [Four skills](#on-demand-skills) · [Model and benchmarks](https://huggingface.co/tablinum/MicroManager-PPTX) · [ChatGPT web](docs/chatgpt.md) · [Downloads](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.1.0)
+
+## Installation
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) once. It includes `uvx`. Open a fresh terminal and try this on Windows, macOS or Linux.
+
+```sh
+uvx --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.0/micromanager_pptx-0.1.0-py3-none-any.whl micromanager-pptx --demo
+```
+
+**Look for `"vote": "repair"` and `"next_step": "review"`.** Both visual signals in this example say to wait. A strong tree vote never grants permission to edit.
+
+The first launch gets the server from **GitHub Releases** and installs Python dependencies. The first demo or eligible score downloads just [Router.json](https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/Router.json) from **Hugging Face**, checks SHA-256 and caches it. Public downloads need no API key. The model is 669 bytes. The Python runtime, server and libraries are larger.
+
+## Choose your client
+
+Install **once per client**. Pick a plugin, command or settings file. Start a new session after setup and ask “Run the MicroManager demo and explain the next step.”
+
+### Claude Code
+
+For the MCP **and four skills** together, run these in a terminal.
+
+```sh
+claude plugin marketplace add chadstthomas-svg/MicroManager
+claude plugin install micromanager-pptx@tablinum-micromanager
+```
+
+For the server alone, use this instead.
+
+```sh
+claude mcp add --scope user --transport stdio micromanager -- uvx --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.0/micromanager_pptx-0.1.0-py3-none-any.whl micromanager-pptx
+```
+
+Verify in `/mcp`. For a project-only configuration, merge [mcp.json](configs/mcp.json) into `.mcp.json`. [Claude Code reference](https://code.claude.com/docs/en/mcp)
+
+### Codex
+
+```sh
+codex mcp add micromanager -- uvx --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.0/micromanager_pptx-0.1.0-py3-none-any.whl micromanager-pptx
+codex mcp list
+```
+
+Alternatively append [codex.toml](configs/codex.toml) to `~/.codex/config.toml`. The example gives the first launch 120 seconds. [Codex MCP reference](https://developers.openai.com/codex/mcp)
+
+### OpenCode
+
+```sh
+opencode mcp add micromanager -- uvx --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.0/micromanager_pptx-0.1.0-py3-none-any.whl micromanager-pptx
+```
+
+Or merge [opencode.json](configs/opencode.json) into your project configuration. If your installed version expects named entries directly under `mcp`, use [the older format](configs/opencode-legacy.json) instead. [OpenCode reference](https://opencode.ai/docs/mcp-servers/)
+
+### ZCode
+
+Open **Settings → MCP Servers**. For a single entry, set the name to `micromanager`, choose stdio and use the command and arguments in [zcode.json](configs/zcode.json). For file-based setup, merge this into `~/.zcode/cli/config.json` or the workspace’s `.zcode/config.json`.
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "micromanager": {
+        "command": "uvx",
+        "args": [
+          "--from",
+          "https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.0/micromanager_pptx-0.1.0-py3-none-any.whl",
+          "micromanager-pptx"
+        ]
+      }
+    }
+  }
+}
+```
+
+Trust a workspace entry after reviewing it, then use `/reload` or start a new task. The shared `.agents/mcp.json` format is an alternative. Native ZCode entries take precedence. [ZCode reference](https://zcode.z.ai/en/docs/mcp-services)
+
+### Other clients
+
+Preserve unrelated servers when merging these examples. On Windows, `~` means your user folder.
+
+| Client | Setup |
+| --- | --- |
+| Claude Desktop | Use [the MCPB bundle](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.0/micromanager-pptx.mcpb) on hosts supporting UV bundles, or merge [mcp.json](configs/mcp.json) under Developer → Edit Config. Restart the app. |
+| Cursor and compatible clients | Merge [mcp.json](configs/mcp.json) into `.cursor/mcp.json` or the host's `mcpServers` file. |
+| VS Code / Copilot | Use [vscode.json](configs/vscode.json) in `.vscode/mcp.json` for the `servers` format, or add the stdio command through [MCP Servers](https://code.visualstudio.com/docs/agent-customization/mcp-servers). |
+| ChatGPT web | [Connect a private or hosted server](docs/chatgpt.md). Local config files do not register a web plugin. No shared hosted service is provided. |
+| Other stdio clients | Command `uvx`, with the three separate arguments in [mcp.json](configs/mcp.json). Omit `--demo`. |
+
+## Try your own slides
+
+1. Create a folder called `MicroManager` under your home folder. Windows example: `C:\Users\Alex\MicroManager`. On Mac or Linux use `~/MicroManager`.
+2. Copy a deck there, or put two revisions of **the same deck** there. Use the actual filenames in your prompt.
+3. Ask “Use MicroManager to check Draft.pptx for hidden slides and slides without text.” Or “Compare Approved.pptx with Draft.pptx. Group changes by slide number and tell me what still needs visual review.”
+
+The local tools need no Office installation, visual hardware or model download. They read slide XML, never run macros or follow external links, and return counts, slide numbers and change categories. To use another folder, set `MICROMANAGER_DIR` in the server’s environment to an absolute path. For example, add `"env": {"MICROMANAGER_DIR": "C:/Work/Review"}` next to `command` in the generic JSON. OpenCode uses `environment`. Use a dedicated folder containing only decks you intend to review.
+
+## On-demand skills
+
+Claude Code plugin users already have these. For other skill-aware hosts, download [skills.zip](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.0/skills.zip) and extract the four folders into your project's `.agents/skills/` for [Codex](https://learn.chatgpt.com/docs/build-skills) or [OpenCode](https://opencode.ai/docs/skills/). For [ZCode](https://zcode.z.ai/en/docs/skill), extract them into `.zcode/skills/` or use Settings → Skills → Import. Skills require the MCP connection. They have no background triggers or hooks.
+
+| Skill | Example request | MCP tool |
+| --- | --- | --- |
+| [pptx-preflight](plugins/micromanager-pptx/skills/pptx-preflight/SKILL.md) | Check Draft.pptx before I present. | `inspect_pptx` |
+| [pptx-compare](plugins/micromanager-pptx/skills/pptx-compare/SKILL.md) | Which slides changed between Approved.pptx and Draft.pptx? | `compare_pptx` |
+| [pptx-triage](plugins/micromanager-pptx/skills/pptx-triage/SKILL.md) | Interpret this measured observation. Should I escalate? | `score_observation` |
+| [micromanager-check](plugins/micromanager-pptx/skills/micromanager-check/SKILL.md) | Check my connection and model download. | `micromanager_demo` |
+
+Use `/micromanager-pptx:pptx-compare` in Claude Code or `$pptx-compare` in Codex to request a skill explicitly. Clients with automatic selection can also match a natural-language request.
+
+## What actually runs?
+
+**File checks** use presentation slide IDs to compare revisions. They flag additions, removals, position, hidden status, text runs and counts of shapes, charts, pictures and tables. Regenerated IDs and formatting can create false differences. Same-count replacements, underlying chart data, notes, animation, geometry and visual overlap may go undetected. Slides without direct text may be intentional. These checks do not run the tree or certify correctness.
+
+**Model scoring** takes [an observation](micromanager_pptx/example.json) supplied as the `observation` argument. The research pipeline measured an approved render and two draft renders at 960 × 540. It produced wide and detail signals on two Intel Neural Compute Sticks. This release includes the decision tree interface, not those upstream networks or a slide renderer. Never fabricate scores to fill missing inputs.
+
+| Input | Meaning |
+| --- | --- |
+| `kind` | `text`, `picture`, `table` or `chart` |
+| `has_source`, `moving` | Boolean approved-source and motion flags |
+| `region`, `changed_pixels` | Normalized left, top, right, bottom and integer pixel count from 0 through 518400 |
+| `ncs1`, `ncs2` | Each has a label, score in [0, 1] and advice. See [exact values](micromanager_pptx/router.py). |
+
+A missing source defers the decision. Motion causes abstention. Otherwise a leaf votes keep or repair. Its support is a smoothed training frequency. The wrapper recommends review for low support, no changed pixels or uncertain signals. Verify even high-support votes using native evidence.
+
+**Evidence.** Across 1,670 sourced test cases, the tree got 1,344 right. At the 0.95 cutoff it got 879 of 880 selected cases right. In a separate live test of the full research pipeline, the source rule alone reduced calls from nine to four. Adding the tree left calls at four. The downloadable structural checks are separate from that experiment. [Full evaluation](https://huggingface.co/tablinum/MicroManager-PPTX)
+
+## Troubleshooting and removal
+
+- **Command missing or timeout** — Verify `uvx --version`, run the demo in a terminal first, then restart the client. Use the full path from `where.exe uvx` or `command -v uvx` for desktop clients with a limited PATH.
+- **Deck missing** — Check the server's account, folder and exact basename. Nested paths, symlinks, encrypted files and .pptm files are unsupported. Limits include 64 MiB per file, 300 slides, 4 MiB per XML part read and 32 MiB total XML read.
+- **Offline** — After installing dependencies, set `MICROMANAGER_MODEL` to an absolute path to the verified Router.json, or warm the cache and set `HF_HUB_OFFLINE=1`. Use `uvx --offline` with a primed uv cache, or the installed executable. A digest mismatch stops scoring. Replace the invalid cached file with the pinned release from the Hub.
+- **Privacy** — The server does not send decks to the Hub. Hosts can forward tool arguments and results to their AI provider. Review [data flows](docs/chatgpt.md) before handling sensitive material.
+- **Uninstall** — Remove the entry or use `codex mcp remove micromanager`, `claude mcp remove --scope user micromanager` or `claude plugin uninstall micromanager-pptx@tablinum-micromanager`. Remove only the skill folders you installed. The optional model cache lives under `~/.cache/micromanager-pptx/`. Keep your decks.
+
+[Release and marketplace guide](docs/distribution.md) · [Report an issue](https://github.com/chadstthomas-svg/MicroManager/issues) without confidential deck data.
+
+The [MIT license](LICENSE) covers the server, skills and documentation. The [model](https://huggingface.co/tablinum/MicroManager-PPTX) is MIT licensed separately. Artwork and logos are excluded from the MIT grant.

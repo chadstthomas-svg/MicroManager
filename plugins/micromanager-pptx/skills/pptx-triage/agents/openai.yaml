@@ -1,0 +1,6 @@
+interface:
+  display_name: "Triage a slide observation"
+  short_description: "Interpret measured changes and decide what to review"
+  default_prompt: "Use $pptx-triage to interpret this measured slide observation."
+policy:
+  allow_implicit_invocation: true

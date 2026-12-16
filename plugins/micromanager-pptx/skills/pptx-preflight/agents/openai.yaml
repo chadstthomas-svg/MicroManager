@@ -1,0 +1,6 @@
+interface:
+  display_name: "PowerPoint preflight"
+  short_description: "Check slide visibility and inventory before presenting"
+  default_prompt: "Use $pptx-preflight to inspect a deck before I present it."
+policy:
+  allow_implicit_invocation: true

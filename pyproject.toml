@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "micromanager-pptx"
+version = "0.1.0"
+license = "MIT"
+description = "Read-only PowerPoint comparison and MicroManager decision tree scoring over MCP"
+requires-python = ">=3.11"
+dependencies = ["mcp==1.30.0", "defusedxml==0.7.1", "pydantic>=2.11,<3"]
+
+[project.scripts]
+micromanager-pptx = "micromanager_pptx:main"
+
+[project.urls]
+Homepage = "https://github.com/chadstthomas-svg/MicroManager"
+Model = "https://huggingface.co/tablinum/MicroManager-PPTX"

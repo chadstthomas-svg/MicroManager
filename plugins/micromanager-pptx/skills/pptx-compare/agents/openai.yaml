@@ -1,0 +1,6 @@
+interface:
+  display_name: "Compare PowerPoint revisions"
+  short_description: "Find changed slides in two revisions of a deck"
+  default_prompt: "Use $pptx-compare to compare approved.pptx and draft.pptx."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,18 @@
+{
+  "name": "micromanager-pptx",
+  "version": "0.1.0",
+  "description": "Compare PowerPoint decks locally and score measured slide changes with a 669-byte decision tree.",
+  "author": {
+    "name": "Tablinum"
+  },
+  "homepage": "https://github.com/chadstthomas-svg/MicroManager",
+  "network": {
+    "hosts": [
+      "github.com",
+      "release-assets.githubusercontent.com",
+      "huggingface.co",
+      "pypi.org",
+      "files.pythonhosted.org"
+    ]
+  }
+}

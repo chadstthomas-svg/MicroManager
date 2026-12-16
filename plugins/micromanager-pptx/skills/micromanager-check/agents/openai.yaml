@@ -1,0 +1,6 @@
+interface:
+  display_name: "Check MicroManager"
+  short_description: "Verify the MCP connection and model download"
+  default_prompt: "Use $micromanager-check to check the PowerPoint MCP installation."
+policy:
+  allow_implicit_invocation: true

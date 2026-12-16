@@ -1,0 +1,16 @@
+{
+  "name": "tablinum-micromanager",
+  "owner": {
+    "name": "Tablinum"
+  },
+  "plugins": [
+    {
+      "name": "micromanager-pptx",
+      "source": "./plugins/micromanager-pptx",
+      "description": "Compare PowerPoint decks locally and score measured slide changes with a 669-byte decision tree."
+    }
+  ],
+  "metadata": {
+    "description": "Tablinum tools and skills for read-only PowerPoint review."
+  }
+}

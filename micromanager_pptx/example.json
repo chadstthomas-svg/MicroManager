@@ -1,0 +1,22 @@
+{
+  "kind": "picture",
+  "has_source": true,
+  "changed_pixels": 67459,
+  "moving": false,
+  "region": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+  ],
+  "ncs1": {
+    "label": "wait",
+    "score": 0.8568,
+    "advice": "wait"
+  },
+  "ncs2": {
+    "label": "wait",
+    "score": 0.8549,
+    "advice": "wait"
+  }
+}
