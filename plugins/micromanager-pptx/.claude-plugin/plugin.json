@@ -1,6 +1,6 @@
 {
   "name": "micromanager-pptx",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Compare PowerPoint decks locally and score measured slide changes with a 669-byte decision tree.",
   "author": {
     "name": "Tablinum"

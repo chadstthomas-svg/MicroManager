@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.4",
   "name": "micromanager-pptx",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "display_name": "MicroManager for PowerPoint",
   "description": "Compare PowerPoint decks locally and score measured slide changes with a 669-byte decision tree.",
   "author": {
@@ -15,6 +15,8 @@
       "command": "uv",
       "args": [
         "run",
+        "--link-mode",
+        "copy",
         "--frozen",
         "--project",
         "${__dirname}",

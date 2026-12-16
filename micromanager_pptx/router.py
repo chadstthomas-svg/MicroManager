@@ -19,7 +19,7 @@ URL = "https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/Router.jso
 def verify(raw):
     if hashlib.sha256(raw).hexdigest() != DIGEST:
         raise ValueError(
-            "Router.json checksum mismatch. Use the v0.1.0 model from Tablinum."
+            "Router.json checksum mismatch. Use the pinned model from Tablinum."
         )
     return json.loads(raw)
 

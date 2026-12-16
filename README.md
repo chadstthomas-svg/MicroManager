@@ -4,14 +4,14 @@
 
 **Which slides changed since the last approved deck?** Ask your assistant to compare two PowerPoint files, check a single deck for hidden slides, or interpret a measured visual change. The server never edits a presentation.
 
-[Install](#installation) · [Client settings](#choose-your-client) · [Four skills](#on-demand-skills) · [Model and benchmarks](https://huggingface.co/tablinum/MicroManager-PPTX) · [ChatGPT web](docs/chatgpt.md) · [Downloads](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.1.0)
+[Install](#installation) · [Client settings](#choose-your-client) · [Four skills](#on-demand-skills) · [Model and benchmarks](https://huggingface.co/tablinum/MicroManager-PPTX) · [ChatGPT web](docs/chatgpt.md) · [Downloads](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.1.1)
 
 ## Installation
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) once. It includes `uvx`. Open a fresh terminal and try this on Windows, macOS or Linux.
 
 ```sh
-uvx --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.0/micromanager_pptx-0.1.0-py3-none-any.whl micromanager-pptx --demo
+uvx --link-mode copy --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.1/micromanager_pptx-0.1.1-py3-none-any.whl micromanager-pptx --demo
 ```
 
 **Look for `"vote": "repair"` and `"next_step": "review"`.** Both visual signals in this example say to wait. A strong tree vote never grants permission to edit.
@@ -34,7 +34,7 @@ claude plugin install micromanager-pptx@tablinum-micromanager
 For the server alone, use this instead.
 
 ```sh
-claude mcp add --scope user --transport stdio micromanager -- uvx --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.0/micromanager_pptx-0.1.0-py3-none-any.whl micromanager-pptx
+claude mcp add --scope user --transport stdio micromanager -- uvx --link-mode copy --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.1/micromanager_pptx-0.1.1-py3-none-any.whl micromanager-pptx
 ```
 
 Verify in `/mcp`. For a project-only configuration, merge [mcp.json](configs/mcp.json) into `.mcp.json`. [Claude Code reference](https://code.claude.com/docs/en/mcp)
@@ -42,7 +42,7 @@ Verify in `/mcp`. For a project-only configuration, merge [mcp.json](configs/mcp
 ### Codex
 
 ```sh
-codex mcp add micromanager -- uvx --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.0/micromanager_pptx-0.1.0-py3-none-any.whl micromanager-pptx
+codex mcp add micromanager -- uvx --link-mode copy --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.1/micromanager_pptx-0.1.1-py3-none-any.whl micromanager-pptx
 codex mcp list
 ```
 
@@ -51,7 +51,7 @@ Alternatively append [codex.toml](configs/codex.toml) to `~/.codex/config.toml`.
 ### OpenCode
 
 ```sh
-opencode mcp add micromanager -- uvx --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.0/micromanager_pptx-0.1.0-py3-none-any.whl micromanager-pptx
+opencode mcp add micromanager -- uvx --link-mode copy --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.1/micromanager_pptx-0.1.1-py3-none-any.whl micromanager-pptx
 ```
 
 Or merge [opencode.json](configs/opencode.json) into your project configuration. If your installed version expects named entries directly under `mcp`, use [the older format](configs/opencode-legacy.json) instead. [OpenCode reference](https://opencode.ai/docs/mcp-servers/)
@@ -67,8 +67,10 @@ Open **Settings → MCP Servers**. For a single entry, set the name to `microman
       "micromanager": {
         "command": "uvx",
         "args": [
+          "--link-mode",
+          "copy",
           "--from",
-          "https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.0/micromanager_pptx-0.1.0-py3-none-any.whl",
+          "https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.1/micromanager_pptx-0.1.1-py3-none-any.whl",
           "micromanager-pptx"
         ]
       }
@@ -85,11 +87,11 @@ Preserve unrelated servers when merging these examples. On Windows, `~` means yo
 
 | Client | Setup |
 | --- | --- |
-| Claude Desktop | Use [the MCPB bundle](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.0/micromanager-pptx.mcpb) on hosts supporting UV bundles, or merge [mcp.json](configs/mcp.json) under Developer → Edit Config. Restart the app. |
+| Claude Desktop | Use [the MCPB bundle](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.1/micromanager-pptx.mcpb) on hosts supporting UV bundles, or merge [mcp.json](configs/mcp.json) under Developer → Edit Config. Restart the app. |
 | Cursor and compatible clients | Merge [mcp.json](configs/mcp.json) into `.cursor/mcp.json` or the host's `mcpServers` file. |
 | VS Code / Copilot | Use [vscode.json](configs/vscode.json) in `.vscode/mcp.json` for the `servers` format, or add the stdio command through [MCP Servers](https://code.visualstudio.com/docs/agent-customization/mcp-servers). |
 | ChatGPT web | [Connect a private or hosted server](docs/chatgpt.md). Local config files do not register a web plugin. No shared hosted service is provided. |
-| Other stdio clients | Command `uvx`, with the three separate arguments in [mcp.json](configs/mcp.json). Omit `--demo`. |
+| Other stdio clients | Command `uvx`, with the five separate arguments in [mcp.json](configs/mcp.json). Omit `--demo`. |
 
 ## Try your own slides
 
@@ -101,7 +103,7 @@ The local tools need no Office installation, visual hardware or model download. 
 
 ## On-demand skills
 
-Claude Code plugin users already have these. For other skill-aware hosts, download [skills.zip](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.0/skills.zip) and extract the four folders into your project's `.agents/skills/` for [Codex](https://learn.chatgpt.com/docs/build-skills) or [OpenCode](https://opencode.ai/docs/skills/). For [ZCode](https://zcode.z.ai/en/docs/skill), extract them into `.zcode/skills/` or use Settings → Skills → Import. Skills require the MCP connection. They have no background triggers or hooks.
+Claude Code plugin users already have these. For other skill-aware hosts, download [skills.zip](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.1/skills.zip) and extract the four folders into your project's `.agents/skills/` for [Codex](https://learn.chatgpt.com/docs/build-skills) or [OpenCode](https://opencode.ai/docs/skills/). For [ZCode](https://zcode.z.ai/en/docs/skill), extract them into `.zcode/skills/` or use Settings → Skills → Import. Skills require the MCP connection. They have no background triggers or hooks.
 
 | Skill | Example request | MCP tool |
 | --- | --- | --- |

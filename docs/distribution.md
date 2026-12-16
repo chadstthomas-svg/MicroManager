@@ -14,7 +14,7 @@ GitHub Releases distributes the MCP, configuration and skills. [Hugging Face](ht
 From a clean checkout with uv installed, run the following. Tests fetch the public tree unless `MICROMANAGER_MODEL` points to a verified local file.
 
 ```sh
-uv sync --frozen
+uv sync --link-mode copy --frozen
 uv run --frozen python -m unittest discover -s tests -v
 uv run --frozen micromanager-pptx --demo
 uv build --wheel

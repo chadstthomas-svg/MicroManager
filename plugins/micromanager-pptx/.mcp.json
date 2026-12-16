@@ -4,8 +4,10 @@
       "type": "stdio",
       "command": "uvx",
       "args": [
+        "--link-mode",
+        "copy",
         "--from",
-        "https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.0/micromanager_pptx-0.1.0-py3-none-any.whl",
+        "https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.1/micromanager_pptx-0.1.1-py3-none-any.whl",
         "micromanager-pptx"
       ]
     }

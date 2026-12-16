@@ -10,7 +10,7 @@ If your workspace supports [Secure MCP Tunnel](https://developers.openai.com/api
 - **Model scoring only** — Run the following command on the machine running the tunnel client. Point the tunnel at `http://127.0.0.1:8000/mcp`. The HTTP profile has no deck tools.
 
 ```sh
-uvx --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.0/micromanager_pptx-0.1.0-py3-none-any.whl micromanager-pptx --http
+uvx --link-mode copy --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.1.1/micromanager_pptx-0.1.1-py3-none-any.whl micromanager-pptx --http
 ```
 
 ## Add it in ChatGPT
