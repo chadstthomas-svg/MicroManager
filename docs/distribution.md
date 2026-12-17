@@ -1,6 +1,6 @@
 # Distribution and marketplace checklist
 
-GitHub Releases distributes the MCP, configuration and skills. [Hugging Face](https://huggingface.co/tablinum/MicroManager-PPTX) distributes the frozen Router.json. A public GitHub release does not imply acceptance into a directory.
+GitHub Releases distributes the MCP, configuration and skills. [Hugging Face](https://huggingface.co/tablinum) hosts the five model repositories. The [Office preview](cookbook.md) pins model revisions and digests. Use preview.json or preview.toml from the settings ZIP for Office. The original plugin and remaining configurations use stable PowerPoint. A public GitHub release does not imply acceptance into a directory.
 
 | Channel | Route |
 | --- | --- |

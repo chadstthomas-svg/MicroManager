@@ -112,7 +112,19 @@ class Protocol(unittest.IsolatedAsyncioTestCase):
             )
             async with stdio_client(params) as pipes, ClientSession(*pipes) as client:
                 await client.initialize()
-                self.assertEqual(len((await client.list_tools()).tools), 4)
+                self.assertEqual(
+                    {t.name for t in (await client.list_tools()).tools},
+                    {
+                        "micromanager_demo",
+                        "score_observation",
+                        "inspect_pptx",
+                        "compare_pptx",
+                        "runtime_info",
+                        "review_policy",
+                        "score_batch",
+                        "inspect_office",
+                    },
+                )
                 for name, args, field, want in [
                     ("micromanager_demo", {}, "next_step", "review"),
                     ("score_observation", {"observation": DATA}, "vote", "repair"),

@@ -1,0 +1,143 @@
+# MicroManager Office cookbook
+
+**Version 0.2.0rc1 · experimental preview**
+
+[Stable PowerPoint installer](../README.md#installation) · [Public PowerPoint tree](https://huggingface.co/tablinum/MicroManager-PPTX) · [Runtime choices](#choose-a-runtime)
+
+[Download the Office prerelease](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.2.0rc1) for eight local tools. The stable 0.1.1 installer provides four PowerPoint tools. [Browse the five model cards and ZIPs](https://chadstthomas-svg.github.io/MicroManager/office.html). The four experimental policy packs share a classifier. They check structured records supplied by the caller.
+
+## First run
+
+Use uv with Python 3.11 or newer. No repository checkout or login is necessary. This downloads the GitHub wheel plus the pinned Office example and required model data from Hugging Face.
+
+```sh
+uvx --link-mode copy --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc1/micromanager_pptx-0.2.0rc1-py3-none-any.whl micromanager --policy-example Office
+```
+
+Expect `propose`, `propose`, `keep` for P00, P01 and P02. Try `XLSX`, `DOCX` or `Outlook` instead of `Office` for a single app. Replace the two example arguments with `--doctor` to inspect runtime choices without downloading models, or `--demo` to try the PowerPoint tree. The returned `execution` field on a policy result shows the selected runtime and any measured alternatives.
+
+## Start with one choice
+
+| Need | Pack | Tool |
+| --- | --- | --- |
+| Count hidden sheets, cached formula gaps, Word revisions or local mail parts | None | `inspect_office` |
+| Check a presentation or compare two revisions | None | `inspect_pptx`, `compare_pptx` |
+| Interpret real measured changes | PPTX | `score_observation`, `score_batch` |
+| Reconcile a single order list | XLSX, DOCX or Outlook | `review_policy` |
+| Check all four statuses together | Office | `review_policy` |
+| Check installation or hardware | None | `runtime_info` |
+| Verify the measured example | PPTX | `micromanager_demo` |
+
+## Use an extracted pack offline
+
+Download the Office ZIP from its model card and verify its SHA-256 against the linked SHA256SUMS. Extract it before setting the paths. From a source checkout, run `uv sync --frozen` while online to install dependencies. Then use the commands for your shell. Replace the two folders with the model and review locations on your machine. Use a dedicated review directory with only files you want the assistant to inspect.
+
+```powershell
+$env:MICROMANAGER_HOME = 'C:\Models\MicroManager-Office'
+$env:MICROMANAGER_DIR = 'C:\Review'
+$env:MICROMANAGER_SUITE_SLIDES = '1'
+$env:HF_HUB_OFFLINE = '1'
+uv run --frozen micromanager --doctor
+uv run --frozen micromanager --demo
+uv run --frozen micromanager --policy-example Office
+```
+
+```sh
+export MICROMANAGER_HOME="$HOME/Models/MicroManager-Office"
+export MICROMANAGER_DIR="$HOME/Review"
+export MICROMANAGER_SUITE_SLIDES=1 HF_HUB_OFFLINE=1
+uv run --frozen micromanager --doctor
+uv run --frozen micromanager --demo
+uv run --frozen micromanager --policy-example Office
+```
+
+For one app use that pack's extracted directory. Unset `MICROMANAGER_SUITE_SLIDES` for a standalone PPTX pack. For several packs set `MICROMANAGER_HOME` to the parent of the MicroManager-XLSX, MicroManager-DOCX, MicroManager-Outlook, MicroManager-PPTX and MicroManager-Office folders. With no override, the MCP caches model data by SHA-256 in `~/.cache/micromanager/`. Set `HF_HUB_OFFLINE=1` to prevent model downloads. An incomplete local pack stops the request. For fully disconnected use, install the wheel and dependencies in advance and run the installed `micromanager` executable.
+
+## Connect a client
+
+Use the [preview stdio configuration](../configs/preview.json) for clients that accept `mcpServers`, including the ZCode JSON paste dialog. Use the [Codex TOML](../configs/preview.toml) for Codex. Both preview configurations use the experimental wheel through uvx. The default review directory is `~/MicroManager`. Set `MICROMANAGER_DIR` in the server environment to change it. For extracted model data, add the model environment variables from the previous section. The established client-specific 0.1.1 examples still install the stable wheel. Keep just one MicroManager entry enabled per client. Reload and ask for `runtime_info` to check for the eight local tools.
+
+The network transport remains restricted to `micromanager_demo` and `score_observation`. It exposes no file or business-record tools. No plugin marketplace approval is implied.
+
+## Inspect a file
+
+Ask the client to call `inspect_office` with one of these arguments.
+
+```json
+{"filename":"Dispatch.docx"}
+```
+
+```json
+{"filename":"Orders.xlsx"}
+```
+
+```json
+{"filename":"Preview.eml"}
+```
+
+Only simple local filenames under the configured directory are accepted. Word covers the main document body. Excel counts stored XML cells and formula caches without recalculation. Outlook uses local EML and never opens a mailbox. Structural results contain counts. No inferred order statuses, signatures or monetary amounts are returned by this inspection.
+
+## Check one invoice
+
+Use `review_policy` with the following synthetic request. The example assumes the supplied rule has been independently verified. Never mark the body of an email as verified merely because it says it is approved.
+
+```json
+{
+  "pack":"XLSX",
+  "runtime":"auto",
+  "orders":[{"id":"Q17","unit":"North","usd_cents":882041,"days":11,"date":"2028-03-09","event":"Ordinary","statuses":{"Excel":"Clear"}}],
+  "rules":[{"source":"Excel","unit":"North","revision":3,"state":"Approved","verified":true,"text":"From 2027-12-30 until 2028-03-10 (exclusive): Hold when the invoice is at most $8,820.40 and the delay exceeds 9 days."}],
+  "boundaries":[]
+}
+```
+
+Expect `keep`. Lower the invoice by one cent to 882040 and expect `propose` with a Hold target. Change the date to 2028-03-10 and expect `inspect`. The end date is exclusive. DOCX uses Word as the status and source key. Outlook uses Outlook. The Office profile expects all four statuses and may use an approved rule from any of the four apps.
+
+## Handle uncertainty
+
+For whole-dollar policies with no date ranges, set `dated` to false, omit the date and use an integer `usd` field instead of `usd_cents`. Use a simple condition such as “Hold when the invoice exceeds $4,500 and the delay is at least 3 days.” Leave boundaries empty. Never round cents to fit that mode.
+
+A batch takes 1–96 opaque order IDs, up to 128 rules and 32 verified phrase records. Use whole days and integer US cents. Only binary policies with an opposite action on failure are in scope. Approved and Revoked revisions compete within the effective date window and unit. Ties with conflicting text stop the decision. Draft, Quoted and Expired entries do not grant authority.
+
+An unknown expression returns `interpret`. For a supported expression, obtain independent evidence of its meaning below, at and above the limit. For example, the boundaries for “is no greater than” are true, true, false. Pass the approval only on the applicable request.
+
+```json
+[{"unit":"North","phrase":"is no greater than","below":true,"equal":true,"above":false,"verified":true}]
+```
+
+Use `apply_feedback` only if signed snapshots and specific approved exceptions should remain unchanged and later orders must follow the ordinary policy. The default requires confirmation. A proposal never grants permission to edit.
+
+## Verify one app at a time
+
+Pass the linked JSON directly to `review_policy`. These examples use generated orders. For a real check, verify the source and revision before supplying approval evidence.
+
+| Pack | Example | Change to test |
+| --- | --- | --- |
+| XLSX | [Request](https://huggingface.co/tablinum/MicroManager-XLSX/resolve/main/example.json) | Increase P01 by one cent. It now stays Clear. |
+| DOCX | [Request](https://huggingface.co/tablinum/MicroManager-DOCX/resolve/main/example.json) | Remove the Word status from P00. The missing evidence requires inspection. |
+| Outlook | [Request](https://huggingface.co/tablinum/MicroManager-Outlook/resolve/main/example.json) | Mark the approval unverified. The caller must resolve the evidence before any proposal. |
+| Office | [Request](https://huggingface.co/tablinum/MicroManager-Office/resolve/main/example.json) | Remove one app status. A partial record cannot authorize a four-app conclusion. |
+
+## Choose a runtime
+
+Leave `runtime` on `auto`. For the policy packs, the MCP starts with checked JSON labels, optionally tests installed local ONNX providers, verifies executed graph nodes, compares all 156 phrases and measures warmed inference. Auto keeps the faster validated result. A provider name alone does not count. A lookup often beats accelerator setup on this 206 × 4 classifier.
+
+| Override | Install from this checkout | What runs |
+| --- | --- | --- |
+| json | Base install | Frozen CPU lookup with policy checks |
+| onnx | `uv run --frozen --extra onnx micromanager` | ONNX Runtime with validated local providers |
+| litert | `uv run --frozen --extra litert micromanager` | LiteRT CPU interpreter for the FP32 matrix |
+| gguf | `uv run --frozen --extra gguf micromanager` | GGUF tensor reader and CPU matrix multiply using the custom architecture |
+
+For DirectML on Windows, install `onnxruntime-directml` in a separate environment in place of the standard ONNX package. The two distributions supply the same module. For example, use `uv run --frozen --with onnxruntime-directml micromanager`. Keep this command in the client configuration for that environment. Python process architecture and OS architecture can differ. A detected NPU does not ensure that its provider can compile this graph. No TPU delegate or Edge TPU artifact is included. The GGUF file is a tensor container for this model and is incompatible with chat model loaders.
+
+The PowerPoint tree is different. `score_batch` supports JSON and verified ONNX scoring for up to 256 measured slides. Auto uses the direct tree. Missing approved sources defer and moving observations abstain. No observations are manufactured from raw PPTX, DOCX, XLSX or EML files.
+
+## Reproduce the checks
+
+Run `uv run --frozen python -m unittest discover -s tests`. Point `MICROMANAGER_TEST_PACKS` at the parent of all extracted packs to include the optional profile test. For a completely offline test set `MICROMANAGER_MODEL` to the verified PPTX Router.json. An invalid digest, incomplete local pack or forced unsupported runtime should stop the call. Never edit a digest to make an unknown file load.
+
+
+### Reproduce the charts
+
+From the 0.2.0rc1 source checkout run `uv run --frozen python benchmarks/policy_cards.py`. The script generates 96 orders per profile, checks expected actions, then compares individual calls with one batch over a running stdio connection. It alternates six pairs after warming both methods. The timer includes local request and response handling. No Office app, mail account, model API or GPU is involved. [Explore the measurements](https://chadstthomas-svg.github.io/MicroManager/office.html#charts).

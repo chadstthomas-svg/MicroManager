@@ -1,0 +1,36 @@
+{
+  "XLSX": {
+    "classifier.gguf": "bce313015c9dff430afe3e815e0b78b07cfd4cb88478d1a7e6620b3c632696b4",
+    "classifier.onnx": "6aedca18dce1fdad7b15ba16367c8a96857c1d77a37261d924e1614c8915d7f7",
+    "classifier.tflite": "52fc6c57b58a869aa2b09c919cc85715edf7518d73c27b29d7a4a34dcd0faded",
+    "Router.json": "5f5e39287fa097825e6a8f0d86448b4dd624834d02af93dcb5627e682774677e",
+    "example.json": "fe2b91d84f42a57e671c81e8e5912a7017f0793ce68c471fba9561bcefdc3432"
+  },
+  "DOCX": {
+    "classifier.gguf": "bce313015c9dff430afe3e815e0b78b07cfd4cb88478d1a7e6620b3c632696b4",
+    "classifier.onnx": "6aedca18dce1fdad7b15ba16367c8a96857c1d77a37261d924e1614c8915d7f7",
+    "classifier.tflite": "52fc6c57b58a869aa2b09c919cc85715edf7518d73c27b29d7a4a34dcd0faded",
+    "Router.json": "647eeb41d684a86fb5361e3bf9ec338467fb995fc1765fb49260bce4a84771e1",
+    "example.json": "43e331c97e65f88981184c5b5ff5acd369be6801b6908860ede073e854c77a4b"
+  },
+  "Outlook": {
+    "classifier.gguf": "bce313015c9dff430afe3e815e0b78b07cfd4cb88478d1a7e6620b3c632696b4",
+    "classifier.onnx": "6aedca18dce1fdad7b15ba16367c8a96857c1d77a37261d924e1614c8915d7f7",
+    "classifier.tflite": "52fc6c57b58a869aa2b09c919cc85715edf7518d73c27b29d7a4a34dcd0faded",
+    "Router.json": "640e1d069e85171b9174a61adf4a3d8f8a37f37e49faba1ddbaf620013de6336",
+    "example.json": "d283d1916ca313262e79030c678553a3808051cbf59552cc4a2a567980c6983e"
+  },
+  "Office": {
+    "classifier.gguf": "bce313015c9dff430afe3e815e0b78b07cfd4cb88478d1a7e6620b3c632696b4",
+    "classifier.onnx": "6aedca18dce1fdad7b15ba16367c8a96857c1d77a37261d924e1614c8915d7f7",
+    "classifier.tflite": "52fc6c57b58a869aa2b09c919cc85715edf7518d73c27b29d7a4a34dcd0faded",
+    "Router.json": "ecf9f6f091cc8b45ca6a1be35285a182c70256434a5bf40a1a216b69ea77c9fa",
+    "slides.json": "2e8be38f91a816a24401377fe1a172da2cb24d7c7f62195ebfed6976e2564b07",
+    "slides.onnx": "fc28fbaaa73a9b361122bf2768e0aff145d4a1fca4c5ed7f65c071b042272e3e",
+    "example.json": "951de698ba34c5e4fb42622354e9d74a8e57216b11968148dea37e055003d320"
+  },
+  "PPTX": {
+    "Router.json": "2e8be38f91a816a24401377fe1a172da2cb24d7c7f62195ebfed6976e2564b07",
+    "MicroManager-PPTX.onnx": "fc28fbaaa73a9b361122bf2768e0aff145d4a1fca4c5ed7f65c071b042272e3e"
+  }
+}

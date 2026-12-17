@@ -1,9 +1,9 @@
 {
   "manifest_version": "0.4",
   "name": "micromanager-pptx",
-  "version": "0.1.1",
-  "display_name": "MicroManager for PowerPoint",
-  "description": "Compare PowerPoint decks locally and score measured slide changes with a 669-byte decision tree.",
+  "version": "0.2.0rc1",
+  "display_name": "MicroManager for Office",
+  "description": "Read-only file preflight, measured slide scoring and scoped Office policy recommendations.",
   "author": {
     "name": "Tablinum"
   },

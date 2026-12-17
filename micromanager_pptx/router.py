@@ -3,17 +3,15 @@
 import hashlib
 import json
 import os
-import tempfile
 from pathlib import Path
 from typing import Literal
-from urllib.request import urlopen
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from .hub import artifact
 from .model import predict
 
 DIGEST = "2e8be38f91a816a24401377fe1a172da2cb24d7c7f62195ebfed6976e2564b07"
-URL = "https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/Router.json"
 
 
 def verify(raw):
@@ -25,32 +23,16 @@ def verify(raw):
 
 
 def load_model():
-    override = os.getenv("MICROMANAGER_MODEL")
-    cache = Path.home() / ".cache" / "micromanager-pptx" / DIGEST / "Router.json"
-    if override:
-        return verify(Path(override).expanduser().read_bytes())
-    if cache.exists():
-        return verify(cache.read_bytes())
-    if os.getenv("HF_HUB_OFFLINE") == "1":
-        raise ValueError(
-            "Offline and no cached model. Set MICROMANAGER_MODEL to Router.json."
-        )
-    try:
-        with urlopen(URL, timeout=15) as response:
-            raw = response.read(670)
-    except OSError:
-        raise ValueError(
-            "Cannot download Router.json. Check Hugging Face access or set MICROMANAGER_MODEL."
-        ) from None
-    model = verify(raw)
-    cache.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=cache.parent, delete=False) as temp:
-        temp.write(raw)
-    try:
-        os.replace(temp.name, cache)
-    finally:
-        Path(temp.name).unlink(missing_ok=True)
-    return model
+    if os.getenv("MICROMANAGER_SUITE_SLIDES") == "1":
+        return verify(artifact("Office", "slides.json"))
+    if not os.getenv("MICROMANAGER_HOME"):
+        override = os.getenv("MICROMANAGER_MODEL")
+        cache = Path.home() / ".cache" / "micromanager-pptx" / DIGEST / "Router.json"
+        if override:
+            return verify(Path(override).expanduser().read_bytes())
+        if cache.is_file():
+            return verify(cache.read_bytes())
+    return verify(artifact("PPTX", "Router.json"))
 
 
 class Signal(BaseModel):

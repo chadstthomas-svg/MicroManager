@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://huggingface.co https://*.hf.co https://*.xethub.hf.co; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>MicroManager · Office model library | Tablinum</title>
+<link rel="icon" href="assets/star.svg"><link rel="stylesheet" href="office.css"></head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="./index.html">✦ Tablinum</a><a href="index.html#lab">Slide demo</a><a href="#charts">Charts</a><a href="#setup">Cookbook</a><a href="https://github.com/chadstthomas-svg/MicroManager">GitHub ↗</a></div>
+<div class="wrap hero"><div><span class="eyebrow">OFFICE MODEL LIBRARY</span><h1>MicroManager</h1><p>Check the records that changed. Ask for help when the evidence is incomplete.</p></div><img src="assets/arcade.png" alt="The four MicroManager mascots with their presentation, pen, spreadsheet and mailbag"></div></header>
+<main class="wrap">
+<section><span class="eyebrow">01 &nbsp; / &nbsp; THE COLLECTION</span><h2>Pick an app or use all four.</h2>
+<div class="cards">
+<article><b>Published · PowerPoint</b><h3>MicroManager-PPTX</h3><p>Compare slides and score measured visual changes. The 669-byte tree needs real visual signals.</p><div class="links"><a href="https://huggingface.co/tablinum/MicroManager-PPTX">Model card ↗</a> · <a href="https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/MicroManager-PPTX.zip?download=true">Get ZIP ↓</a></div></article>
+<article><b>Preview · Word</b><h3>MicroManager-DOCX</h3><p>Check a dispatch status against a verified revision. Flag missing approvals and conflicting terms.</p><div class="links"><a href="https://huggingface.co/tablinum/MicroManager-DOCX">Model card ↗</a> · <a href="https://huggingface.co/tablinum/MicroManager-DOCX/resolve/main/MicroManager-DOCX.zip?download=true">Get ZIP ↓</a></div></article>
+<article><b>Preview · Excel</b><h3>MicroManager-XLSX</h3><p>Apply invoice thresholds with integer cents and exact dates. Preserve the boundary between “above” and “at least”.</p><div class="links"><a href="https://huggingface.co/tablinum/MicroManager-XLSX">Model card ↗</a> · <a href="https://huggingface.co/tablinum/MicroManager-XLSX/resolve/main/MicroManager-XLSX.zip?download=true">Get ZIP ↓</a></div></article>
+<article><b>Preview · Local email</b><h3>MicroManager-Outlook</h3><p>Separate quotes and withdrawals from active approvals. Check EML structure without opening your mailbox.</p><div class="links"><a href="https://huggingface.co/tablinum/MicroManager-Outlook">Model card ↗</a> · <a href="https://huggingface.co/tablinum/MicroManager-Outlook/resolve/main/MicroManager-Outlook.zip?download=true">Get ZIP ↓</a></div></article>
+<article class="suite"><div><b>Preview · Combined download</b><h3>MicroManager-Office</h3><p>Reconcile the same order across four apps. Includes the separate PowerPoint tree. The policy profiles share one trained English classifier with app-specific evidence checks.</p></div><div class="links"><a href="https://huggingface.co/tablinum/MicroManager-Office">Model card ↗</a> · <a href="https://huggingface.co/tablinum/MicroManager-Office/resolve/main/MicroManager-Office.zip?download=true">Get ZIP ↓</a></div></article>
+</div>
+<p class="note">The four Office policy packs are experimental previews. Hugging Face hosts all model downloads. Get the <a href="https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.2.0rc1">MCP prerelease on GitHub</a>.</p></section>
+<section class="result"><span class="eyebrow">02 &nbsp; / &nbsp; WHAT WE MEASURED</span>
+<div id="charts">
+<h2>See what each model checked.</h2>
+<div class="chooser"><label>Model <select id="profile"><option value="Office">Office</option><option value="XLSX">Excel</option><option value="DOCX">Word</option><option value="Outlook">Outlook</option><option value="PPTX">PowerPoint</option></select></label>
+<label>Chart <select id="measure"><option>Decisions</option><option>Batch timing</option></select></label>
+<button type="button" id="motion" aria-pressed="false">Play animation</button>
+</div>
+<figure><img id="graphic" width="1500" height="680" src="assets/decision-still.webp" alt="192 of 384 Office statuses needed review.">
+<figcaption id="explanation" aria-live="polite"></figcaption></figure>
+<a id="numbers" href="https://huggingface.co/tablinum/MicroManager-Office/blob/main/Results.json">View measurements ↗</a> · <a href="https://github.com/chadstthomas-svg/MicroManager/blob/main/benchmarks/policy_cards.py">Reproduce the Office tests ↗</a>
+</div>
+<h2>A separate four-app workflow test</h2><div class="split"><div><strong>78.9%</strong><h2>fewer tokens</h2></div><div><p>On 128 generated orders, one call interpreted 13 phrases. Local rules checked dates, cents and approval scope. That workflow matched 128 reference decisions. Four direct batches matched 127.</p>
+<div class="bar">Direct review <b>65,858</b></div><div class="track"></div>
+<div class="bar">Phrase review + local rules <b>13,887</b></div><div class="track short"></div></div></div>
+<p class="note">The reduction includes fewer calls. These figures measure a particular workflow. They are separate from the <a href="index.html#benchmarks">PowerPoint benchmark</a>. One additional correct result cannot establish general superiority.</p></section>
+<section id="runtime"><span class="eyebrow">03 &nbsp; / &nbsp; LOCAL EXECUTION</span><h2>Which runtime should I use?</h2>
+<label for="need">I want to</label> <select id="need"><option>let the MCP choose</option><option>use an installed ONNX provider</option><option>use LiteRT on CPU</option><option>read the custom GGUF tensor</option></select>
+<div class="advice" aria-live="polite"><b id="mode">auto</b><p id="why">Start with the checked JSON lookup. Optional ONNX providers must execute the graph, agree with the reference and improve measured latency.</p></div>
+<p>In a Snapdragon Windows test, DirectML matched all 156 supported phrases. The CPU lookup was faster. The current tests do not establish NPU or TPU execution.</p></section>
+<section id="setup"><span class="eyebrow">04 &nbsp; / &nbsp; COOKBOOK</span><h2>Run a local check.</h2>
+<p>With uv installed, try three synthetic orders. The first two should be held. The third clears by one cent.</p><p><code>uvx --link-mode copy --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc1/micromanager_pptx-0.2.0rc1-py3-none-any.whl micromanager --policy-example Office</code></p><p>Swap Office for XLSX, DOCX or Outlook to test one app. For a client connection use <a href="https://github.com/chadstthomas-svg/MicroManager/blob/main/configs/preview.json">stdio JSON</a> or <a href="https://github.com/chadstthomas-svg/MicroManager/blob/main/configs/preview.toml">Codex TOML</a>.</p>
+<details open><summary>Inspect files without downloading weights</summary><p>Ask the assistant to call <code>inspect_office</code> with <code>{"filename":"Orders.xlsx"}</code>, <code>Dispatch.docx</code> or <code>Preview.eml</code>. It returns structural counts. It does not infer business facts.</p></details>
+<details><summary>Check a policy with the matching pack</summary><p>Pass the pack's example.json to <code>review_policy</code>. The first two invoices should be held. The third clears by one cent. Always verify the source and approval evidence independently.</p></details>
+<details><summary>Compare a draft against an approved presentation</summary><p>Place both files in the review folder and ask for <code>compare_pptx</code>. Structural comparison needs no model. Use <code>score_batch</code> only with real measured changes.</p></details>
+<p><a href="https://github.com/chadstthomas-svg/MicroManager/blob/main/docs/cookbook.md">Full cookbook and client settings</a> · <a href="https://github.com/chadstthomas-svg/MicroManager#installation">Stable installation</a></p></section>
+</main><footer>Tablinum · Advisory decisions only · No mailbox or camera access</footer><script src="office.js"></script></body></html>

@@ -104,3 +104,4 @@ footer span{margin-right:auto}
  footer span{width:100%}}
 @media(max-width:370px){.modes svg{display:none}.btn{font-size:14px;padding:10px}.top{gap:4px}.install{padding:7px}.brand{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+.library{background:#f8e7c5;padding:14px 0;text-align:center;font-size:16px}

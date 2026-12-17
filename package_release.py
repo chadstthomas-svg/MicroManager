@@ -2,10 +2,11 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-OUT = Path("dist")
+OUT = Path(os.getenv("MICROMANAGER_DIST", "dist"))
 OUT.mkdir(exist_ok=True)
 name = "micromanager-pptx"
 version = json.loads(Path("manifest.json").read_text())["version"]
@@ -46,6 +47,12 @@ bundle = package(
             "micromanager_pptx/decks.py",
             "micromanager_pptx/router.py",
             "micromanager_pptx/model.py",
+            "micromanager_pptx/documents.py",
+            "micromanager_pptx/backends.py",
+            "micromanager_pptx/hub.py",
+            "micromanager_pptx/suite.py",
+            "micromanager_pptx/policy.py",
+            "micromanager_pptx/pins.json",
             "micromanager_pptx/example.json",
         ]
     ],
@@ -72,8 +79,8 @@ metadata.write_text(
         {
             "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
             "name": "io.github.chadstthomas-svg/micromanager-pptx",
-            "title": "MicroManager for PowerPoint",
-            "description": "Compare PowerPoint decks locally and score measured slide changes.",
+            "title": "MicroManager for Office",
+            "description": "Inspect Office files locally and score measured changes and policy evidence.",
             "version": version,
             "repository": {
                 "url": "https://github.com/chadstthomas-svg/MicroManager",

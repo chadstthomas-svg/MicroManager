@@ -1,4 +1,32 @@
-# MicroManager-PPTX
+# MicroManager · Local Office review
+
+**[Model library](https://chadstthomas-svg.github.io/MicroManager/office.html)** · **[Office cookbook](docs/cookbook.md)** · **[Runtime selection](docs/cookbook.md#choose-a-runtime)** · **[Client JSON](configs/preview.json)** · **[Codex TOML](configs/preview.toml)**
+
+## Office experimental preview
+
+[Get the 0.2.0rc1 prerelease](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.2.0rc1) to use all eight stdio tools. It adds Word, Excel and local email preflight, dated policy review, hardware diagnostics and measured slide batches. Loopback HTTP remains limited to two scoring tools. The [stable installation](#installation) below is PowerPoint-only.
+
+With uv installed, run a three-order check. The first two orders should be held. The third is one cent above the limit and stays clear.
+
+```sh
+uvx --link-mode copy --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc1/micromanager_pptx-0.2.0rc1-py3-none-any.whl micromanager --policy-example Office
+```
+
+Replace `Office` with `XLSX`, `DOCX` or `Outlook` for a single app. For the slide tree replace `--policy-example Office` with `--demo`. To connect your client, omit the example flags or use the settings above. No Hugging Face login is required.
+
+| Model | Purpose | Hugging Face |
+| --- | --- | --- |
+| MicroManager-PPTX | Measured visual changes and guarded slide decisions | [Card](https://huggingface.co/tablinum/MicroManager-PPTX) · [ZIP](https://huggingface.co/tablinum/MicroManager-PPTX/resolve/main/MicroManager-PPTX.zip?download=true) |
+| MicroManager-XLSX | Invoice cents, dates and worksheet status | [Card](https://huggingface.co/tablinum/MicroManager-XLSX) · [ZIP](https://huggingface.co/tablinum/MicroManager-XLSX/resolve/main/MicroManager-XLSX.zip?download=true) |
+| MicroManager-DOCX | Approved rule revisions and Word status | [Card](https://huggingface.co/tablinum/MicroManager-DOCX) · [ZIP](https://huggingface.co/tablinum/MicroManager-DOCX/resolve/main/MicroManager-DOCX.zip?download=true) |
+| MicroManager-Outlook | Quoted, revoked and current policy evidence | [Card](https://huggingface.co/tablinum/MicroManager-Outlook) · [ZIP](https://huggingface.co/tablinum/MicroManager-Outlook/resolve/main/MicroManager-Outlook.zip?download=true) |
+| MicroManager-Office | All four statuses and the separate slide tree | [Card](https://huggingface.co/tablinum/MicroManager-Office) · [ZIP](https://huggingface.co/tablinum/MicroManager-Office/resolve/main/MicroManager-Office.zip?download=true) |
+
+The policy packs share a trained language comparator. Each pack limits the apps and evidence it accepts. Only normalized records enter policy review. Structural preflight reads counts from local files independently. No Office installation, camera or mailbox connection is needed. GitHub distributes the MCP code and cookbooks. The model acquisition path uses pinned Hugging Face data or an explicit local model directory. The MCP checks the SHA-256 digest of every downloaded model file before use.
+
+In a synthetic four-app test, interpreting 13 unfamiliar phrases in one call and checking 128 orders locally took 13,887 tokens. Four direct batches took 65,858. The workflows matched 128 and 127 decisions respectively. The measured 78.9% reduction includes fewer calls. This comparison is separate from the slide study below. A local lookup also matched all orders when given simulated approval examples.
+
+## MicroManager-PPTX
 
 **[Try the live demo →](https://chadstthomas-svg.github.io/MicroManager/)** · **[Check your own slides →](https://chadstthomas-svg.github.io/MicroManager/#check)**
 
@@ -176,7 +204,7 @@ Of the 89,447 tokens saved, **60,544 were cached inputs**, 28,665 were uncached 
 - **Deck missing** — Check the server's account, folder and exact basename. Nested paths, symlinks, encrypted files and .pptm files are unsupported. Limits include 64 MiB per file, 300 slides, 4 MiB per XML part read and 32 MiB total XML read.
 - **Offline** — After installing dependencies, set `MICROMANAGER_MODEL` to an absolute path to the verified Router.json, or warm the cache and set `HF_HUB_OFFLINE=1`. Use `uvx --offline` with a primed uv cache, or the installed executable. A digest mismatch stops scoring. Replace the invalid cached file with the pinned release from the Hub.
 - **Privacy** — The server does not send decks to the Hub. Hosts can forward tool arguments and results to their AI provider. Review [data flows](docs/chatgpt.md) before handling sensitive material.
-- **Uninstall** — Remove the entry or use `codex mcp remove micromanager`, `claude mcp remove --scope user micromanager` or `claude plugin uninstall micromanager-pptx@tablinum-micromanager`. Remove only the skill folders you installed. The optional model cache lives under `~/.cache/micromanager-pptx/`. Keep your decks.
+- **Uninstall** — Remove the entry or use `codex mcp remove micromanager`, `claude mcp remove --scope user micromanager` or `claude plugin uninstall micromanager-pptx@tablinum-micromanager`. Remove only the skill folders you installed. Preview data is cached under `~/.cache/micromanager/`. The stable cache is under `~/.cache/micromanager-pptx/`. Keep your decks.
 
 [Release and marketplace guide](docs/distribution.md) · [Report an issue](https://github.com/chadstthomas-svg/MicroManager/issues) without confidential deck data.
 
