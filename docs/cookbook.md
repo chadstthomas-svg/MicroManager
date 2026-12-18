@@ -1,6 +1,6 @@
 # MicroManager Office cookbook
 
-**Version 0.2.0rc1 · experimental preview**
+**[Source tag v0.2.0rc2](source-preview.md) · Published Office preview v0.2.0rc1**
 
 [Stable PowerPoint installer](../README.md#installation) · [Public PowerPoint tree](https://huggingface.co/tablinum/MicroManager-PPTX) · [Runtime choices](#choose-a-runtime)
 

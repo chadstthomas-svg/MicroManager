@@ -1,10 +1,17 @@
 # MicroManager source preview
 
-The source checkout adds local document workflows and experimental photo review. The published 0.1.1 wheel has four PowerPoint tools. The published 0.2.0rc1 wheel has eight Office tools. The source package still carries the prerelease version, so check the actual tool list after reconnecting.
+The source checkout adds local document workflows and experimental photo review. The published 0.1.1 wheel has four PowerPoint tools. The published 0.2.0rc1 wheel has eight Office tools. The v0.2.0rc2 source tag includes the document and photo tools below. Check the tool list after reconnecting.
 
 ## Connect a local client
 
-Use a fresh checkout of the branch containing this guide. From its root, install the dependencies and test a private directory. The portable photo path runs on CPU.
+For a fresh installation, clone the tagged source in a new directory.
+
+~~~powershell
+git clone --branch v0.2.0rc2 --depth 1 https://github.com/chadstthomas-svg/MicroManager.git MicroManager-rc2
+Set-Location MicroManager-rc2
+~~~
+
+From the repository root, install the dependencies and test a private directory. The portable photo path runs on CPU.
 
 ~~~powershell
 uv sync --frozen --extra assets --extra onnx --extra observer
