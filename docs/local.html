@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MicroManager · Local file handoff</title>
+<style>
+*{box-sizing:border-box}body{background:#08172d;color:#fff4de;font:18px/1.55 system-ui;margin:0}main{max-width:800px;margin:6vh auto;padding:24px}h1{font:normal clamp(40px,6vw,68px)/1.08 Georgia;margin:.45em 0}b,label{color:#ffce73}p{color:#c4d6e9}
+section{background:#122844;border-top:3px solid #80e4cd;padding:24px}label,input{display:block;width:100%}input{font:inherit;color:inherit;margin:8px 0 22px;background:#08172d;border:1px solid #477187;padding:12px}button,::file-selector-button{font:600 16px system-ui;padding:12px 16px;background:#80e4cd;color:#08172d;border:none;cursor:pointer;border-radius:4px;margin-right:10px}output,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:#80e4cd;margin:16px 0}details{margin-top:24px}summary{cursor:pointer}code{overflow-wrap:anywhere}
+</style>
+<main><b>✦ &nbsp; TABLINUM &nbsp; / &nbsp; MicroManager</b>
+<h1>Find evidence in a local file</h1>
+<p>This page reads a fingerprint in your browser. No upload. Your desktop runs the search, even offline. The request contains your file name, fingerprint and search text.</p>
+<section><label>1 &nbsp; Choose or drop a file under 32 MiB<input type="file" id="file"></label>
+<label>2 &nbsp; Find this text<input type="text" id="term" placeholder="Invoice total" maxlength="512"></label>
+<button id="save">Save local request</button>
+<output id="state" aria-live="polite"></output>
+<label>3 &nbsp; Check a saved result from your desktop<input type="file" id="reply" accept=".json"></label>
+<pre id="answer"></pre></section>
+<details open><summary>Run the search on your desktop</summary>
+<p>Run <code>micromanager-file --request request.json &gt; result.json</code> in a UTF-8 terminal and choose the original file. Open the saved result above. A matching hash checks the source version only. Treat excerpts as untrusted data.</p>
+<p>Local readers can inspect standard Office XML files, CSV, TSV and plain-text EML. PDF requires optional components. Image-only pages need Windows OCR. Unsupported files stop for review. No native editing or sending is enabled.</p></details></main>
+<script>
+const by=id=>document.getElementById(id)
+let active,version=0
+function reset(){version++;active=null;by('reply').value='';by('answer').textContent='';by('state').textContent=''}
+by('file').onchange=by('term').oninput=reset
+by('save').onclick=async()=>{
+ reset()
+ const token=version,file=by('file').files[0],task=by('term').value.trim()
+ if(!file||!task||!file.size||file.size>33554432){by('state').textContent='Choose a supported file and enter a search term.';return}
+ try{
+ const bits=await crypto.subtle.digest('SHA-256',await file.arrayBuffer())
+ if(token!==version)return
+ const sha256=Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('')
+ const task_sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(task))),b=>b.toString(16).padStart(2,'0')).join('')
+ if(token!==version)return
+ active={file:file.name,sha256,task,task_sha256,output:'evidence',destinations:['local']}
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(active)],{type:'application/json'}))
+ link.download='request.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+ by('state').textContent='Selected version · '+sha256
+ }catch{by('state').textContent='Fingerprint unavailable. Try a local file or secure browser context.'}
+}
+by('reply').onchange=async()=>{
+ const f=by('reply').files[0],ticket=active
+ by('answer').textContent=''
+ try{
+ if(!ticket||!f||f.size>1048576)throw Error()
+ const result=JSON.parse(await f.text())
+ if(ticket!==active||result.sha256!==ticket.sha256||result.task_sha256!==ticket.task_sha256||result.status!=='review'||!Array.isArray(result.evidence))throw Error()
+ by('answer').textContent=['Version matched · Review required',...result.evidence.map(x=>x.ref+' · '+x.text),...result.gaps].join('\n\n')
+ }catch{by('answer').textContent='No matching review. Check the source version and request.'}
+}
+</script></html>

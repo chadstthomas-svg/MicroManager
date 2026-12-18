@@ -5,7 +5,7 @@ description: Use MicroManager when a user wants to compare an approved PowerPoin
 
 # Compare PowerPoint revisions
 
-Identify the approved and draft filenames. If direction is unclear, ask which is the baseline. Call `compare_pptx` once with `approved` and `draft` basenames. Keep the original versions intact.
+Identify the approved and draft filenames. If direction is unclear, ask which is the baseline. For a full comparison use `review_pptx(draft, approved)` when available. For a structural comparison call `compare_pptx` with `approved` and `draft` basenames. Report pixel changes separately from advisory votes. Never compare a copy against itself as independent evidence. Keep the original versions intact.
 
 Lead with added and removed slides, using the draft numbering for additions and approved numbering for removals. Group changes by text, object counts, visibility and position. A shift of every position after an insertion can be one change. Warn if the files may be unrelated or slide IDs were regenerated. A text run can split during formatting. Unchanged counts do not establish visual equivalence, unchanged images or correct chart values. Never turn this structural result into a tree vote.
 

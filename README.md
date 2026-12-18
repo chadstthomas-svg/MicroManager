@@ -2,9 +2,29 @@
 
 **[Model library](https://chadstthomas-svg.github.io/MicroManager/office.html)** · **[Office cookbook](docs/cookbook.md)** · **[Runtime selection](docs/cookbook.md#choose-a-runtime)** · **[Client JSON](configs/preview.json)** · **[Codex TOML](configs/preview.toml)**
 
+**[Source and verify pictures](docs/asset-templates.md#source-pictures-from-a-brief)** · Select approved alternatives, recover pictures from prior documents and check the final count, duplicates, resolution and cropping.
+
+**[Check pictures at phone widths](docs/asset-templates.md#check-pictures-at-phone-widths)** · Preview keep, replace, resize, enhance and flag decisions for PPTX, DOCX and PDF files with the experimental local model.
+
+**[Preview a photograph](docs/asset-templates.md#preview-a-photograph)** · Prefer an allowed frame reduction and create a separate PNG for an approved enhancement review. CPU previews work locally. Additional devices require a local driver.
+
+**[Repair pictures for offline sharing](docs/asset-templates.md#repair-pictures-on-a-new-copy)** · Audit PPTX, DOCX and PDF files, then restore pictures from a cache, an approved matching document or local image files.
+
+**[Reusable templates and new assets](docs/asset-templates.md)** · Preview the layout for each section, apply a design once or save a content-free template.
+
+**[PowerPoint review and creation](docs/powerpoint-workflow.md)** · Local source preview with native rendering and a new-file-only write tool.
+
+**[Local file workflow](docs/lifecycle.md)** · Source preview for version-bound evidence, local PDF and Windows OCR, and HTML review copies.
+
+## Source checkout
+
+[Browse the v0.2.0rc2 source tag](https://github.com/chadstthomas-svg/MicroManager/tree/v0.2.0rc2) or [install this version in ZCode or Codex](docs/source-preview.md) for document creation, templates, image sourcing, repair and local photo review. The checkout exposes 14 standard stdio tools and up to 24 with explicit opt-ins. The published packages below predate these additions.
+
+[Photo quality study](docs/photo-study.html) covers classification by region, the cost of withholding uncertain corrections and the difference between warm device timing and a complete request. Use [the photo cookbook](docs/asset-templates.md#experimental-reference-free-review) for inputs, protections and limits. See [reference-free JPEG review](docs/asset-templates.md#reference-free-jpeg-checks) and [timeout recovery](docs/asset-templates.md#recover-a-preview-after-a-timeout). Try [selective review for isolated damage](docs/asset-templates.md#selective-review-for-isolated-damage) or [reproduce the CPU comparison](research/README.md). Accelerator comparisons require a separate local driver.
+
 ## Office experimental preview
 
-[Get the 0.2.0rc1 prerelease](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.2.0rc1) to use all eight stdio tools. It adds Word, Excel and local email preflight, dated policy review, hardware diagnostics and measured slide batches. Loopback HTTP remains limited to two scoring tools. The [stable installation](#installation) below is PowerPoint-only.
+[Get the 0.2.0rc1 prerelease](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.2.0rc1) to use its eight stdio tools. It adds Word, Excel and local email preflight, dated policy review, hardware diagnostics and measured slide batches. Loopback HTTP remains limited to two scoring tools. The [stable installation](#installation) below is PowerPoint-only.
 
 With uv installed, run a three-order check. The first two orders should be held. The third is one cent above the limit and stays clear.
 

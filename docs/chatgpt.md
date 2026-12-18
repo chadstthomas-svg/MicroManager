@@ -1,5 +1,9 @@
 # Connect MicroManager to ChatGPT
 
+[Source setup and tool access](source-preview.md) · [Photo quality study](photo-study.html)
+
+The local document tools are available only over stdio. Keep private files and creation access off shared endpoints.
+
 **Using the Codex CLI?** [Use the local setup](../README.md#codex). For ChatGPT web, you need a connection to a running server. This repository does not run a hosted endpoint for you.
 
 ## Private connection
