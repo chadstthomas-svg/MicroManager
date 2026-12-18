@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "micromanager-pptx"
-version = "0.2.0rc2"
+version = "0.2.0rc3"
 license = "MIT"
 description = "Local Office preflight and measured decision routing over MCP"
 requires-python = ">=3.11"

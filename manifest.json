@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.4",
   "name": "micromanager-pptx",
-  "version": "0.2.0rc2",
+  "version": "0.2.0rc3",
   "display_name": "MicroManager for Office",
   "description": "Read-only file preflight, measured slide scoring and scoped Office policy recommendations.",
   "author": {

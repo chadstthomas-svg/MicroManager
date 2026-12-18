@@ -7,7 +7,7 @@
         "--link-mode",
         "copy",
         "--from",
-        "https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc2/micromanager_pptx-0.2.0rc2-py3-none-any.whl",
+        "https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc3/micromanager_pptx-0.2.0rc3-py3-none-any.whl",
         "micromanager"
       ]
     }
