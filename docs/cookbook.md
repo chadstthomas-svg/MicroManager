@@ -4,6 +4,20 @@
 
 [Stable PowerPoint installer](../README.md#installation) · [Public PowerPoint tree](https://huggingface.co/tablinum/MicroManager-PPTX) · [Runtime choices](#choose-a-runtime)
 
+To start from selected cells in a pinned workbook, use the [verification plan guide](workbook-discovery.md). Review the draft scope and saved filter members before authorizing a read. See the [paired client study](discovery-study.md) for coverage, recovery and the cost of paraphrased requests.
+
+For a read-only PivotTable or cross-sheet check, follow the [workbook audit guide](workbook-audit.md). Sign the source range, formula dependencies and the evidence type before model selection. Preserve the checkpoint for recovery. The [study](workbook-study.md) includes the downgrade and restart tests.
+
+To preview a formula repair, run the [offline workbook example](integrity.md) with a trusted Node runtime and the spreadsheet dependency. It checks evidence, commits a separate copy, refuses a wrong withdrawal hash and archives the verified version. See the [paired results](integrity-study.md).
+
+For a signed read-only session, use the [governance guide](governed-audit.md) and run the local example with `python -m benchmarks.governed_demo` after installing the development extras. See the [paired client results](governance-study.md) for the permissions and privacy checks.
+
+For read-only numerical checks with approved business rules, start with the [audit example](audit-files.md) and [live study](audit-study.md). Use a separate app-only stdio session, pin the exact evidence and keep outbound questions disabled unless approved.
+
+For several instructions per document, follow the [grouped Office request example](portfolio.md). Review the [enterprise pilot gates](enterprise-roadmap.md) before deploying to business users.
+
+For a host that accepts natural-language count requests across four formats, see the [local intake cookbook](host-files.md). This development profile requires a dedicated stdio session.
+
 For local image review, see [Check pictures at phone widths](asset-templates.md#check-pictures-at-phone-widths). Confirm that your client lists `recommend_pictures` before using this workflow.
 
 The Office preview exposes 14 tools over stdio by default. The stable 0.1.1 installer provides four PowerPoint tools. [Browse the five model cards and ZIPs](https://chadstthomas-svg.github.io/MicroManager/office.html). The four experimental policy packs share a classifier. They check structured records supplied by the caller.

@@ -247,7 +247,40 @@ def deck(data, page):
     return pages
 
 
-def picture(data):
+def original_png(data):
+    """Only retain a complete PNG stream with known chunks and valid checksums."""
+    import zlib
+
+    offset = 8
+    allowed = {
+        b"IHDR",
+        b"IDAT",
+        b"PLTE",
+        b"tRNS",
+        b"gAMA",
+        b"sRGB",
+        b"cHRM",
+        b"pHYs",
+        b"caBX",
+        b"IEND",
+    }
+    while offset + 12 <= len(data):
+        size = int.from_bytes(data[offset : offset + 4], "big")
+        kind = data[offset + 4 : offset + 8]
+        end = offset + 8 + size
+        if kind not in allowed or end + 4 > len(data):
+            return False
+        if zlib.crc32(data[offset + 4 : end]) != int.from_bytes(
+            data[end : end + 4], "big"
+        ):
+            return False
+        offset = end + 4
+        if kind == b"IEND":
+            return size == 0 and offset == len(data)
+    return False
+
+
+def picture(data, keep_png=False):
     """Validate static local image inputs and strip container metadata before embedding."""
     from PIL import Image, ImageOps
 
@@ -255,6 +288,8 @@ def picture(data):
         check(im.width * im.height <= 12_000_000 and getattr(im, "n_frames", 1) == 1)
         raster = ImageOps.exif_transpose(im).convert("RGBA")
         check(raster.getchannel("A").getbbox() is not None)
+        if keep_png and im.format == "PNG" and original_png(data):
+            return data
         raster.info.clear()
         buf = io.BytesIO()
         raster.save(buf, format="PNG")
@@ -622,6 +657,11 @@ if __name__ == "__main__":
             raise PermissionError("No network access in the file worker")
 
     sys.addaudithook(deny_network)
+    if sys.argv[1] == "repair-brief":
+        from brief_worker import run
+
+        run()
+        sys.exit(0)
     if sys.argv[1].startswith("repair-"):
         from asset_repair import run
 
@@ -630,7 +670,7 @@ if __name__ == "__main__":
     body = sys.stdin.buffer.read(32 * M + 1)
     check(0 < len(body) <= 32 * M)
     if sys.argv[1] == "picture":
-        sys.stdout.buffer.write(picture(body))
+        sys.stdout.buffer.write(picture(body, keep_png=sys.argv[2] == "1"))
     elif sys.argv[1].startswith("extract-"):
         from picture_quality import UnsafeFrame, extract
 

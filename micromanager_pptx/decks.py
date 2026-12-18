@@ -75,9 +75,12 @@ def load_bytes(name):
             f"Deck unavailable. Call pptx_workspace. Use an approved .pptx or a file in {root}."
         )
     with path.open("rb") as handle:
-        data = handle.read(64 * MIB + 1)
-    if len(data) > 64 * MIB:
-        raise ValueError("Deck exceeds 64 MiB.")
+        size = os.fstat(handle.fileno()).st_size
+        if size > 64 * MIB:
+            raise ValueError("Deck exceeds 64 MiB.")
+        data = handle.read(size + 1)
+    if len(data) != size:
+        raise ValueError("Deck changed during reading.")
     if pinned and sha256(data).hexdigest() != expected:
         raise ValueError(
             "The approved deck changed. Ask for approval of the new version."

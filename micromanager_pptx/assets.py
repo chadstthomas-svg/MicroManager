@@ -433,7 +433,7 @@ def audit_pictures(
     return {**result, "sha256": digest(raw)}
 
 
-def _local_images(names):
+def _local_images(names, *, keep_png=False):
     from .asset_routing import Picture
 
     images = {}
@@ -452,7 +452,7 @@ def _local_images(names):
         if len(data) > 10 * 1024**2:
             raise ValueError("Images are limited to 10 MiB each.")
         hashes[name] = digest(data)
-        encoded = _worker(data, "picture", 0)
+        encoded = _worker(data, "picture", int(keep_png))
         total += len(encoded)
         if total > 24 * 1024**2:
             raise ValueError("Images exceed the 24 MiB combined limit.")

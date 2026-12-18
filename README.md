@@ -25,6 +25,28 @@
 
 **[PowerPoint review and creation](docs/powerpoint-workflow.md)** · Optional native rendering and a new-file-only write tool.
 
+**[Compact PowerPoint workflow](docs/compact-powerpoint.md)** · The development build can create, verify or repair a deck from an approved JSON brief with native tables, line charts and column charts in one local call. Includes a one-tool MCP profile and selective rechecks. The [enterprise brief](docs/enterprise-powerpoint.md) adds explicit visibility, preservation of omitted fields, layout preferences and review of conflicting figures.
+
+**[Refresh figures from raw exports](docs/source-powerpoint.md)** · Levels 13–16 in the development build infer the brief from an existing PowerPoint, reconcile approved CSV and XLSX files, preserve unresolved cells and honor evidence-bound human decisions. Use the local `--source-pptx` profile. Bind the job and policy at the host for protected reports. See the [ZCode and Codex study](docs/source-powerpoint-study.md). The [client harness comparison and levels 17–20](docs/source-rules-study.md) cover alternate headers, stale narrative claims, linked totals and reusable local policies.
+
+**[Adaptive PowerPoint harness](docs/adaptive-harness.md)** · Levels 21–24 in the development build group one to four approved refreshes into a single call, verify repeat requests and save a detailed local receipt. See the [ZCode and Codex comparison](docs/adaptive-harness-study.md).
+
+**[Excel verification plans](docs/workbook-discovery.md)** · Levels 53–56 draft checks for selected cells, verify saved text filters and grouped formulas, and retry interrupted reads. In the [live study](docs/discovery-study.md), both clients scored 43/43 with 62.5% fewer combined tokens. Five exact requests drove the savings. Three paraphrases still needed model assistance.
+
+**[Multi-sheet workbook audits](docs/workbook-audit.md)** · Levels 49–52 verify selected PivotTable caches, cross-sheet links and structured formulas, with recoverable read-only jobs and isolated wheel deployment. The [live study](docs/workbook-study.md) separates first attempts, retries and transfer results.
+
+**[Verified workbook copies](docs/integrity.md)** · Levels 45–48 check formula dependencies against approved evidence, verify a separate repaired copy and withdraw it by checksum. The [paired study](docs/integrity-study.md) covers five repairs, three holds and one clean draft per client.
+
+**[Governed read-only audits](docs/governed-audit.md)** · Levels 41–44 add signed access, approved vocabulary, controlled question sharing and signed decision events. [Live results and limits](docs/governance-study.md) cover both clients, including denial tests.
+
+**[Read-only business audits](docs/audit-files.md)** · Levels 37–40 check approved measures and one-time exceptions across Excel, Word, PowerPoint and PDF. [See the paired Codex and ZCode results](docs/audit-study.md), including abstentions, earlier failures and token counts.
+
+**[Grouped Office requests](docs/portfolio.md)** · Levels 33–36 group unresolved questions across documents, use temporary business terminology and verify several requested changes before saving one copy. See the [enterprise evaluation](docs/portfolio-study.md) and [release roadmap](docs/enterprise-roadmap.md).
+
+**[Free-form Office requests](docs/host-files.md)** · Levels 29–32 extend the development host to labeled counts in PowerPoint, Excel, Word and simple text PDFs. Route clear requests locally, use optional batched language help and check each saved copy. See the [paired study](docs/host-files-study.md).
+
+**[Host delivery for PowerPoint](docs/host-powerpoint.md)** · Levels 25–28 add direct calls through ZCode and Codex app servers, verified local receipts, bounded deck groups and optional combined scheduling questions. Use the development build with `--host-pptx` and a trusted host adapter. See the [live client study](docs/host-powerpoint-study.md).
+
 **[Local file workflow](docs/lifecycle.md)** · Use version-bound evidence, local PDF and Windows OCR, and HTML review copies.
 
 ## Install the Office preview
@@ -54,6 +76,8 @@ Replace `Office` with `XLSX`, `DOCX` or `Outlook` for a single app. For the slid
 | MicroManager-DOCX | Approved rule revisions and Word status | [Card](https://huggingface.co/tablinum/MicroManager-DOCX) · [ZIP](https://huggingface.co/tablinum/MicroManager-DOCX/resolve/main/MicroManager-DOCX.zip?download=true) |
 | MicroManager-Outlook | Quoted, revoked and current policy evidence | [Card](https://huggingface.co/tablinum/MicroManager-Outlook) · [ZIP](https://huggingface.co/tablinum/MicroManager-Outlook/resolve/main/MicroManager-Outlook.zip?download=true) |
 | MicroManager-Office | All four statuses and the separate slide tree | [Card](https://huggingface.co/tablinum/MicroManager-Office) · [ZIP](https://huggingface.co/tablinum/MicroManager-Office/resolve/main/MicroManager-Office.zip?download=true) |
+
+Single-format runtime variants have their own cards: [PPTX-ONNX](https://huggingface.co/tablinum/MicroManager-PPTX-ONNX) and, for the policy packs, [Office-ONNX](https://huggingface.co/tablinum/MicroManager-Office-ONNX) · [Office-GGUF](https://huggingface.co/tablinum/MicroManager-Office-GGUF) · [XLSX-ONNX](https://huggingface.co/tablinum/MicroManager-XLSX-ONNX) · [XLSX-GGUF](https://huggingface.co/tablinum/MicroManager-XLSX-GGUF) · [DOCX-ONNX](https://huggingface.co/tablinum/MicroManager-DOCX-ONNX) · [DOCX-GGUF](https://huggingface.co/tablinum/MicroManager-DOCX-GGUF) · [Outlook-ONNX](https://huggingface.co/tablinum/MicroManager-Outlook-ONNX) · [Outlook-GGUF](https://huggingface.co/tablinum/MicroManager-Outlook-GGUF). The MCP keeps choosing the fastest format that matches the reference answers on your hardware.
 
 The policy packs share a trained language comparator. Each pack limits the apps and evidence it accepts. Only normalized records enter policy review. Structural preflight reads counts from local files independently. No Office installation, camera or mailbox connection is needed. GitHub distributes the MCP code and cookbooks. The model acquisition path uses pinned Hugging Face data or an explicit local model directory. The MCP checks the SHA-256 digest of every downloaded model file before use.
 

@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import posixpath
+import re
 import sys
 from urllib.parse import unquote
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -43,7 +44,7 @@ def pixels(im):
     return im.size, sha(rgba.tobytes())
 
 
-def package(raw, kind):
+def package(raw, kind, *, chart_books=False):
     from lxml import etree as xml
 
     prefix = "ppt/" if kind == "pptx" else "word/"
@@ -66,8 +67,15 @@ def package(raw, kind):
             )
             require(
                 not any(
-                    x in n.lower()
-                    for x in ("_xmlsignatures", "vbaproject", "activex/", "embeddings/")
+                    x in n.lower() for x in ("_xmlsignatures", "vbaproject", "activex/")
+                )
+                and (
+                    "embeddings/" not in n.lower()
+                    or (
+                        chart_books
+                        and kind == "pptx"
+                        and re.fullmatch(r"ppt/embeddings/[\w .-]+\.xlsx", n)
+                    )
                 ),
                 "Signed or active Office content requires manual review.",
             )
@@ -138,10 +146,17 @@ def raster(data):
         return im.format.lower()
 
 
-def repair_office(raw, kind, issues, provided, reference):
+def repair_office(raw, kind, issues, provided, reference, *, checked_books=None):
     from lxml import etree as xml
 
-    files, roots = package(raw, kind)
+    files, roots = package(raw, kind, chart_books=bool(checked_books))
+    if checked_books:
+        # Only the approved-brief worker may supply books it has just checked.
+        require(kind == "pptx" and reference is None)
+        require(
+            {k: sha(v) for k, v in files.items() if k.startswith("ppt/embeddings/")}
+            == checked_books
+        )
     before = structure(roots)
     if reference:
         original, refroots = package(reference, kind)
@@ -262,7 +277,12 @@ def repair_office(raw, kind, issues, provided, reference):
         for name, data in files.items():
             out.writestr(name, data)
     result = buf.getvalue()
-    saved, parsed = package(result, kind)
+    saved, parsed = package(result, kind, chart_books=bool(checked_books))
+    if checked_books:
+        require(
+            {k: sha(v) for k, v in saved.items() if k.startswith("ppt/embeddings/")}
+            == checked_books
+        )
     require(before == structure(parsed), "Office text or drawing geometry changed.")
     for (part, index), digest in expected.items():
         node = list(picture_nodes(parsed[part]))[index]
