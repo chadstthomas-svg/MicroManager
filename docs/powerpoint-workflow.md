@@ -1,10 +1,10 @@
 # PowerPoint review and creation over local MCP
 
-[Source setup and tool access](source-preview.md) · [Photo quality study](photo-study.html)
+[Office preview setup and tool access](source-preview.md) · [Photo quality study](photo-study.html)
 
 For presentation images, [audit and repair a copy](asset-templates.md#repair-pictures-on-a-new-copy) before a sharing test.
 
-This source preview adds file-level tools for local stdio clients. The released v0.1.1 and v0.2.0rc1 wheels predate this workflow.
+The v0.2.0rc2 preview includes file-level tools for local stdio clients. The stable PowerPoint release has four tools.
 
 ## Give the client the task
 
@@ -45,7 +45,7 @@ This first layout supports 1–30 text slides. Each accepts a title of up to 90 
 
 ## Local launcher
 
-Use a trusted local folder that already exists. For Windows PowerPoint rendering and new slides, install the source checkout with the slides extra. For optional CPU observations add the observer extra. No camera or hardware stick is required.
+Use a trusted local folder that already exists. For Windows PowerPoint rendering and new slides, install the rc2 wheel or checkout with the `slides` extra. For optional CPU observations add the `observer` extra. No camera or hardware stick is required.
 
 ```sh
 uv run --frozen --extra slides --extra observer micromanager

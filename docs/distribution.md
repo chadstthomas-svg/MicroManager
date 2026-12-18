@@ -1,8 +1,10 @@
 # Distribution and marketplace checklist
 
-[Source setup and tool access](source-preview.md) · [Photo quality study](photo-study.html)
+[Office preview setup and tool access](source-preview.md) · [Photo quality study](photo-study.html)
 
-Keep source-only features separate from the published prerelease. Do not overwrite an existing wheel, model pin or release tag.
+[Office v0.2.0rc2](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.2.0rc2) is a GitHub prerelease. [PowerPoint v0.1.1](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.1.1) remains stable. Preserve existing wheels, model pins and tags.
+
+The [release settings ZIP](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc2/configs.zip) includes the corrected rc2 preview URLs from main. The automatic source archives at the tag still contain rc1 preview URLs. To reproduce the settings ZIP, copy `preview.json` and `preview.toml` from that release into `configs/` before packaging. Keep LF line endings.
 
 GitHub Releases distributes the MCP, configuration and skills. [Hugging Face](https://huggingface.co/tablinum) hosts the five model repositories. The [Office preview](cookbook.md) pins model revisions and digests. Use preview.json or preview.toml from the settings ZIP for Office. The original plugin and remaining configurations use stable PowerPoint. A public GitHub release does not imply acceptance into a directory.
 
@@ -28,6 +30,6 @@ claude plugin validate ./.claude-plugin/marketplace.json --strict
 claude plugin validate ./plugins/micromanager-pptx --profile directory
 ```
 
-The packager writes a UV bundle, skills ZIP, client settings ZIP, registry metadata and checksums in `dist/`. Upload the wheel and these files together under the matching GitHub tag. For a new version update manifest versions, wheel URLs, docs and lockfile together. If the model changes, update and test its SHA-256 pin against the corresponding Hub artifact before release. Preserve prior revisions for existing clients.
+The packager writes a UV bundle, skills ZIP, client settings ZIP, registry metadata and checksums in `dist/`. Before uploading, extract the settings ZIP and confirm that both preview files point to the new wheel. Match the bundle digest to `server.json`. Upload all six files together under the matching GitHub tag. For a new version update manifest versions, wheel URLs, docs and lockfile together. If the model changes, update and test its SHA-256 pin against the corresponding Hub artifact before release. Preserve prior revisions for existing clients.
 
 Verify an anonymous demo from the actual wheel URL. Test a clean skill install, a harmless two-deck comparison, an invalid filename and an observation with missing source. Inspect the HTTP tool list and ensure it contains only the demo and scorer. Run a negative prompt such as “Write a birthday card” and verify no presentation tools are needed. Check client policies and licensing before submitting to each catalog.

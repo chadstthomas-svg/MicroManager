@@ -1,10 +1,10 @@
 # Make a reusable template or create a new asset
 
-[Source setup and tool access](source-preview.md) · [Photo quality study](photo-study.html)
+[Office preview setup and tool access](source-preview.md) · [Photo quality study](photo-study.html)
 
-The published wheels predate this workflow. Check which tools your client actually lists.
+Use [v0.2.0rc2 with the assets extra](source-preview.md#documents-and-photo-previews). Check which tools your client lists before asking it to create a file.
 
-This source build supports PowerPoint, Word, Excel, PDF and unsent email. All paths stay local. The MCP uses a single approved folder and the existing exact-file PowerPoint grant. It never searches the desktop, sends email or opens a camera.
+The Office preview supports PowerPoint, Word, Excel, PDF and unsent email. All paths stay local. The MCP uses a single approved folder and the existing exact-file PowerPoint grant. It never searches the desktop, sends email or opens a camera.
 
 ## Start with the file
 
@@ -62,7 +62,7 @@ The preview returns one decision per section. A local rule set checks available 
 
 ### Experimental local layout ranking
 
-The source preview supports an optional pairwise linear ranker. A server operator can set `MICROMANAGER_LAYOUT_MODEL` to an absolute local JSON file and `MICROMANAGER_LAYOUT_MODEL_SHA256` to its verified lowercase SHA-256. Restart the stdio process after changing its environment. The model file must use schema `mm-layout-pairwise-1`, the ordered feature list in `layout_rank.py` and 16 bounded numeric weights. The public preview package does not include personal weights.
+The Office preview supports an optional pairwise linear ranker. A server operator can set `MICROMANAGER_LAYOUT_MODEL` to an absolute local JSON file and `MICROMANAGER_LAYOUT_MODEL_SHA256` to its verified lowercase SHA-256. Restart the stdio process after changing its environment. The model file must use schema `mm-layout-pairwise-1`, the ordered feature list in `layout_rank.py` and 16 bounded numeric weights. The public preview package does not include personal weights.
 
 1. Check fit, required fields, grid capacity, pictures and explicit layout numbers.
 2. For automatic PowerPoint choices with multiple eligible layouts, compute 16 measurements. They cover legibility, alignment, contrast, table use, picture fit and spacing. The ranker receives numbers only.
@@ -379,6 +379,6 @@ This route rejects ambiguous edits and unsupported elements. For PDF text change
 
 ## Setup
 
-Install the source checkout with `uv sync --frozen --extra assets`. For optional Windows PowerPoint rendering include `--extra slides` and enable `MICROMANAGER_RENDER=1` only for trusted local files. Use `MICROMANAGER_CREATE=1` to enable new-file tools. Only stdio exposes them. Reconnect the client after upgrading. The older release wheels lack these tools.
+Install the wheel with the `assets` extra or run `uv sync --frozen --extra assets` from source. For optional Windows PowerPoint rendering also install the `slides` extra and enable `MICROMANAGER_RENDER=1` only for trusted local files. Use `MICROMANAGER_CREATE=1` to enable new-file tools. Only stdio exposes them. Reconnect the client after upgrading.
 
 Template intake is bounded to 32 MiB, 30 slides, 20 PDF pages or 12 visible worksheets per request. Complex inputs can stop earlier. Select one page when appropriate. The initial PDF writer supports basic Latin text. Office, email and PDF layouts need human review, particularly files with signatures, sensitive branding or uncertain scans.

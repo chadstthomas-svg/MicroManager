@@ -1,14 +1,14 @@
 # Local document evidence
 
-[Source setup and tool access](source-preview.md) · [Photo quality study](photo-study.html)
+[Office preview setup and tool access](source-preview.md) · [Photo quality study](photo-study.html)
 
 For creating files or repairing pictures use the separately enabled asset tools.
 
-This experimental source checkout adds a file picker, an [offline browser handoff](local.html), a CLI, and a narrowly scoped MCP option. It uses the CPU. It does not call a remote model, change the original, edit a mailbox or send a message. Existing release downloads predate this feature.
+The v0.2.0rc2 preview includes a file picker, an [offline browser handoff](local.html), a CLI, and a narrowly scoped MCP option. It uses the CPU. It does not call a remote model, change the original, edit a mailbox or send a message.
 
 ## Try it locally
 
-From the MicroManager directory with uv installed, use a private, nonsynced folder for confidential inputs and results. The first installation fetches dependencies. Use a new output name each time.
+The following commands use the source checkout and uv. With the [extended wheel installation](source-preview.md#documents-and-photo-previews), run `micromanager-file` directly from the environment’s scripts directory and omit the `uv run` options. Use a private, nonsynced folder for confidential inputs and results. The first installation fetches dependencies. Use a new output name each time.
 
 ```sh
 uv run --frozen micromanager-file report.xlsx "invoice"
@@ -41,7 +41,7 @@ The Python Task API combines explicit instructions, approved declarations, suppl
 
 ## Share an approved excerpt with MCP
 
-The source build keeps the eight existing stdio tools, adds pptx_workspace, review_pptx and review_asset, and leaves the two numeric HTTP tools unchanged. For a dedicated trusted stdio session only, set all three environment variables in the launcher.
+The 14 standard stdio tools include `pptx_workspace`, `review_pptx` and `review_asset`. Loopback HTTP exposes only the demo and scorer. For a dedicated trusted stdio session only, set all three environment variables in the launcher.
 
 | Variable | Value |
 |---|---|

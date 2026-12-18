@@ -1,27 +1,56 @@
-# MicroManager source preview
+# MicroManager for Office v0.2.0rc2
 
-The source checkout adds local document workflows and experimental photo review. The published 0.1.1 wheel has four PowerPoint tools. The published 0.2.0rc1 wheel has eight Office tools. The v0.2.0rc2 source tag includes the document and photo tools below. Check the tool list after reconnecting.
+[GitHub prerelease](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.2.0rc2) · [Client settings ZIP](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc2/configs.zip) · [Python wheel](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc2/micromanager_pptx-0.2.0rc2-py3-none-any.whl) · [MCP bundle](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc2/micromanager-pptx.mcpb) · [Skills](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc2/skills.zip) · [SHA-256 checksums](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc2/SHA256SUMS)
 
-## Connect a local client
+## Start with read-only review
 
-For a fresh installation, clone the tagged source in a new directory.
+Use uv with Python 3.11 or later. Try a synthetic PowerPoint observation from a terminal before connecting a client.
+
+~~~sh
+uvx --link-mode copy --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc2/micromanager_pptx-0.2.0rc2-py3-none-any.whl micromanager --demo
+~~~
+
+The first run installs dependencies and downloads the pinned PowerPoint tree from Hugging Face. Expect `vote` to be `repair`, `next_step` to be `review` and `edit_authorized` to be false. Try [three synthetic orders](cookbook.md#first-run) to test the Office policy pack.
+
+Use [preview.json](../configs/preview.json) for ZCode and other `mcpServers` clients or [preview.toml](../configs/preview.toml) for Codex. Both run the base wheel. Alternatively, open the MCP bundle in a compatible client with uv installed. Set `MICROMANAGER_DIR` to an existing folder containing only approved files. Reconnect and look for 14 tools, including `pptx_workspace`. Keep one MicroManager entry enabled per client.
+
+Use the attached `configs.zip` or the links above. The automatic source archives at this tag still contain rc1 client URLs. The other client examples and marketplace plugin stay on the [stable PowerPoint release](../README.md#installation).
+
+## Documents and photo previews
+
+Install the extras in a new folder for templates, document creation, picture repair or CPU photo review. The following PowerShell example uses x64 Python on Windows and checks the wheel against the release SHA-256. The location of this folder determines the executable path in the client settings below.
+
+~~~powershell
+uv venv --python cpython-3.12-windows-x86_64-none .venv
+uv pip install --link-mode copy --python .\.venv\Scripts\python.exe "micromanager-pptx[assets,onnx,observer] @ https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc2/micromanager_pptx-0.2.0rc2-py3-none-any.whl#sha256=4c677ad6509a866cc3ab3925018f7fd1f09087839c12904c0b90e918ec52a82e"
+uv pip check --python .\.venv\Scripts\python.exe
+& .\.venv\Scripts\micromanager.exe --doctor
+~~~
+
+Look for `CPUExecutionProvider`. The `assets` extra installs document readers and writers, `onnx` enables local restoration and `observer` supplies OpenCV and NumPy. On Windows on Arm, use x64 Python for this combination if native packages are unavailable. On macOS or Linux use `uv venv --python 3.12 .venv` and replace the Windows paths with `.venv/bin/python` and `.venv/bin/micromanager`. For native Windows slide rendering add `slides` to the list of extras. For local Windows OCR add `ocr`.
+
+### Install from source instead
+
+For a checkout with locked dependencies, use a fresh directory. The wheel installation above is sufficient for the client examples.
 
 ~~~powershell
 git clone --branch v0.2.0rc2 --depth 1 https://github.com/chadstthomas-svg/MicroManager.git MicroManager-rc2
 Set-Location MicroManager-rc2
+uv sync --link-mode copy --frozen --extra assets --extra onnx --extra observer
 ~~~
 
-From the repository root, install the dependencies and test a private directory. The portable photo path runs on CPU.
+## Connect a local client
+
+To enable creation, point the client to the installed executable. Use a dedicated folder for new files. Test the following from the installation directory after creating the review folder.
 
 ~~~powershell
-uv sync --frozen --extra assets --extra onnx --extra observer
 $env:MICROMANAGER_DIR = 'C:\Review'
 $env:MICROMANAGER_CREATE = '1'
 $env:HF_HUB_OFFLINE = '1'
 & .\.venv\Scripts\micromanager.exe
 ~~~
 
-Create the review directory first. A stdio server waits for a client. For ZCode, paste the following into its MCP JSON settings after changing both paths. Use an absolute executable path and a directory containing only approved files. On macOS or Linux use the executable in .venv/bin. Remove the creation setting for read-only use.
+A stdio server waits for a client. Stop the terminal test with Ctrl+C before connecting. For ZCode, paste the following into its MCP JSON settings after changing both paths. For read-only use, remove the creation setting.
 
 ~~~json
 {
@@ -51,7 +80,7 @@ MICROMANAGER_CREATE = '1'
 HF_HUB_OFFLINE = '1'
 ~~~
 
-On Windows, include --extra ocr in the same sync command for local text detection and --extra slides for native slide rendering. Enable rendering only on trusted presentations. Optional Office scoring needs the [downloaded packs](cookbook.md#use-an-extracted-pack-offline) in offline mode. The source checkout includes small local image predictors and an ONNX restoration graph. It does not include the machine-specific accelerator workers or private benchmark fixtures.
+Enable native rendering only on trusted presentations. Optional Office scoring needs the [downloaded packs](cookbook.md#use-an-extracted-pack-offline) in offline mode. The rc2 wheel and MCP bundle include small local image predictors and an ONNX restoration graph. Machine-specific accelerator workers and private research fixtures are separate.
 
 ## Check access before asking for edits
 

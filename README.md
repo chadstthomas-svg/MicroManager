@@ -1,6 +1,6 @@
 # MicroManager · Local Office review
 
-**[Model library](https://chadstthomas-svg.github.io/MicroManager/office.html)** · **[Office cookbook](docs/cookbook.md)** · **[Runtime selection](docs/cookbook.md#choose-a-runtime)** · **[Client JSON](configs/preview.json)** · **[Codex TOML](configs/preview.toml)**
+**[Office v0.2.0rc2](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.2.0rc2)** · **[Model library](https://chadstthomas-svg.github.io/MicroManager/office.html)** · **[Office cookbook](docs/cookbook.md)** · **[Runtime selection](docs/cookbook.md#choose-a-runtime)** · **[Client JSON](configs/preview.json)** · **[Codex TOML](configs/preview.toml)**
 
 **[Source and verify pictures](docs/asset-templates.md#source-pictures-from-a-brief)** · Select approved alternatives, recover pictures from prior documents and check the final count, duplicates, resolution and cropping.
 
@@ -12,24 +12,26 @@
 
 **[Reusable templates and new assets](docs/asset-templates.md)** · Preview the layout for each section, apply a design once or save a content-free template.
 
-**[PowerPoint review and creation](docs/powerpoint-workflow.md)** · Local source preview with native rendering and a new-file-only write tool.
+**[PowerPoint review and creation](docs/powerpoint-workflow.md)** · Optional native rendering and a new-file-only write tool.
 
-**[Local file workflow](docs/lifecycle.md)** · Source preview for version-bound evidence, local PDF and Windows OCR, and HTML review copies.
+**[Local file workflow](docs/lifecycle.md)** · Use version-bound evidence, local PDF and Windows OCR, and HTML review copies.
 
-## Source checkout
+## Install the Office preview
 
-[Browse the v0.2.0rc2 source tag](https://github.com/chadstthomas-svg/MicroManager/tree/v0.2.0rc2) or [install this version in ZCode or Codex](docs/source-preview.md) for document creation, templates, image sourcing, repair and local photo review. The checkout exposes 14 standard stdio tools and up to 24 with explicit opt-ins. The published packages below predate these additions.
+[Get v0.2.0rc2](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.2.0rc2) · [Client settings](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc2/configs.zip) · [MCP bundle](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc2/micromanager-pptx.mcpb) · [Skills](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc2/skills.zip) · [Checksums](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc2/SHA256SUMS)
+
+Choose `preview.json` or `preview.toml` for the base server. It offers 14 local stdio tools by default. For creation, templates, image repair or photo previews, [install the optional dependencies and set a private work folder](docs/source-preview.md). Enabling new files adds six tools. Web images and exact-file evidence require separate grants.
 
 [Photo quality study](docs/photo-study.html) covers classification by region, the cost of withholding uncertain corrections and the difference between warm device timing and a complete request. Use [the photo cookbook](docs/asset-templates.md#experimental-reference-free-review) for inputs, protections and limits. See [reference-free JPEG review](docs/asset-templates.md#reference-free-jpeg-checks) and [timeout recovery](docs/asset-templates.md#recover-a-preview-after-a-timeout). Try [selective review for isolated damage](docs/asset-templates.md#selective-review-for-isolated-damage) or [reproduce the CPU comparison](research/README.md). Accelerator comparisons require a separate local driver.
 
-## Office experimental preview
+## Try the Office preview
 
-[Get the 0.2.0rc1 prerelease](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.2.0rc1) to use its eight stdio tools. It adds Word, Excel and local email preflight, dated policy review, hardware diagnostics and measured slide batches. Loopback HTTP remains limited to two scoring tools. The [stable installation](#installation) below is PowerPoint-only.
+The preview includes Word, Excel and local email preflight, dated policy review, hardware diagnostics and measured slide batches. Loopback HTTP remains limited to two scoring tools. The [stable installation](#installation) below is PowerPoint-only.
 
 With uv installed, run a three-order check. The first two orders should be held. The third is one cent above the limit and stays clear.
 
 ```sh
-uvx --link-mode copy --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc1/micromanager_pptx-0.2.0rc1-py3-none-any.whl micromanager --policy-example Office
+uvx --link-mode copy --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc2/micromanager_pptx-0.2.0rc2-py3-none-any.whl micromanager --policy-example Office
 ```
 
 Replace `Office` with `XLSX`, `DOCX` or `Outlook` for a single app. For the slide tree replace `--policy-example Office` with `--demo`. To connect your client, omit the example flags or use the settings above. No Hugging Face login is required.
@@ -47,6 +49,8 @@ The policy packs share a trained language comparator. Each pack limits the apps 
 In a synthetic four-app test, interpreting 13 unfamiliar phrases in one call and checking 128 orders locally took 13,887 tokens. Four direct batches took 65,858. The workflows matched 128 and 127 decisions respectively. The measured 78.9% reduction includes fewer calls. This comparison is separate from the slide study below. A local lookup also matched all orders when given simulated approval examples.
 
 ## MicroManager-PPTX
+
+The sections below cover the stable v0.1.1 PowerPoint release. For Office, use the [preview setup](docs/source-preview.md).
 
 **[Try the live demo →](https://chadstthomas-svg.github.io/MicroManager/)** · **[Check your own slides →](https://chadstthomas-svg.github.io/MicroManager/#check)**
 

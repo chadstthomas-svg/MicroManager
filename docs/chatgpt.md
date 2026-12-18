@@ -1,6 +1,6 @@
 # Connect MicroManager to ChatGPT
 
-[Source setup and tool access](source-preview.md) · [Photo quality study](photo-study.html)
+[Office preview setup and tool access](source-preview.md) · [Photo quality study](photo-study.html)
 
 The local document tools are available only over stdio. Keep private files and creation access off shared endpoints.
 

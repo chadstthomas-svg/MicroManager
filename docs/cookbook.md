@@ -1,16 +1,16 @@
 # MicroManager Office cookbook
 
-**[Source tag v0.2.0rc2](source-preview.md) · Published Office preview v0.2.0rc1**
+**[Office v0.2.0rc2 prerelease](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.2.0rc2) · [Installation and access](source-preview.md) · [Download client settings](https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc2/configs.zip)**
 
 [Stable PowerPoint installer](../README.md#installation) · [Public PowerPoint tree](https://huggingface.co/tablinum/MicroManager-PPTX) · [Runtime choices](#choose-a-runtime)
 
-For the local development build, see [Check pictures at phone widths](asset-templates.md#check-pictures-at-phone-widths). Confirm that your client lists `recommend_pictures` before using this workflow.
+For local image review, see [Check pictures at phone widths](asset-templates.md#check-pictures-at-phone-widths). Confirm that your client lists `recommend_pictures` before using this workflow.
 
-[Download the Office prerelease](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.2.0rc1) for eight local tools. The stable 0.1.1 installer provides four PowerPoint tools. [Browse the five model cards and ZIPs](https://chadstthomas-svg.github.io/MicroManager/office.html). The four experimental policy packs share a classifier. They check structured records supplied by the caller.
+The Office preview exposes 14 tools over stdio by default. The stable 0.1.1 installer provides four PowerPoint tools. [Browse the five model cards and ZIPs](https://chadstthomas-svg.github.io/MicroManager/office.html). The four experimental policy packs share a classifier. They check structured records supplied by the caller.
 
-## Local source preview
+## Local document and photo review
 
-[Configure the source build and check its tool list](source-preview.md). For image review ask the assistant to audit all pictures and check the fitted width and zoom. Confirm the positions that contain photographs before requesting new PNGs. The [preview example](asset-templates.md#experimental-reference-free-review) explains how to use protected boxes and interpret holds. See [measured quality and device timings](photo-study.html).
+[Configure the preview and check its tool list](source-preview.md). For image review ask the assistant to audit all pictures and check the fitted width and zoom. Confirm the positions that contain photographs before requesting new PNGs. The [preview example](asset-templates.md#experimental-reference-free-review) explains how to use protected boxes and interpret holds. See [measured quality and device timings](photo-study.html).
 
 For compressed photos without a clean original, try [precision review](asset-templates.md#reference-free-jpeg-checks). On a timeout, [repeat the same job](asset-templates.md#recover-a-preview-after-a-timeout) with its original prefix. For a soft patch or visible JPEG blocks, try [selective review](asset-templates.md#selective-review-for-isolated-damage). Ask for a separate preview with a new prefix. Keep the original image when the tool flags it. Check the changed area and nearby fine detail before embedding anything.
 
@@ -27,7 +27,7 @@ For a file-level audit, a measured comparison or a new editable deck, use the [P
 Use uv with Python 3.11 or newer. No repository checkout or login is necessary. This downloads the GitHub wheel plus the pinned Office example and required model data from Hugging Face.
 
 ```sh
-uvx --link-mode copy --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc1/micromanager_pptx-0.2.0rc1-py3-none-any.whl micromanager --policy-example Office
+uvx --link-mode copy --from https://github.com/chadstthomas-svg/MicroManager/releases/download/v0.2.0rc2/micromanager_pptx-0.2.0rc2-py3-none-any.whl micromanager --policy-example Office
 ```
 
 Expect `propose`, `propose`, `keep` for P00, P01 and P02. Try `XLSX`, `DOCX` or `Outlook` instead of `Office` for a single app. Replace the two example arguments with `--doctor` to inspect runtime choices without downloading models, or `--demo` to try the PowerPoint tree. The returned `execution` field on a policy result shows the selected runtime and any measured alternatives.
@@ -71,7 +71,7 @@ For one app use that pack's extracted directory. Unset `MICROMANAGER_SUITE_SLIDE
 
 ## Connect a client
 
-Use the [preview stdio configuration](../configs/preview.json) for clients that accept `mcpServers`, including the ZCode JSON paste dialog. Use the [Codex TOML](../configs/preview.toml) for Codex. Both preview configurations use the experimental wheel through uvx. The default review directory is `~/MicroManager`. Set `MICROMANAGER_DIR` in the server environment to change it. For extracted model data, add the model environment variables from the previous section. The established client-specific 0.1.1 examples still install the stable wheel. Keep just one MicroManager entry enabled per client. Reload and ask for `runtime_info` to check for the eight local tools.
+Use the [preview stdio configuration](../configs/preview.json) for clients that accept `mcpServers`, including the ZCode JSON paste dialog. Use the [Codex TOML](../configs/preview.toml) for Codex. Both preview configurations use the experimental wheel through uvx. The default review directory is `~/MicroManager`. Set `MICROMANAGER_DIR` in the server environment to change it. For extracted model data, add the model environment variables from the previous section. The established client-specific 0.1.1 examples still install the stable wheel. Keep just one MicroManager entry enabled per client. Reload, check for 14 tools and call `runtime_info`. For the 20-tool configuration, [install the extras and enable creation](source-preview.md#documents-and-photo-previews).
 
 The network transport remains restricted to `micromanager_demo` and `score_observation`. It exposes no file or business-record tools. No plugin marketplace approval is implied.
 
@@ -168,4 +168,4 @@ Run `uv run --frozen python -m unittest discover -s tests`. Point `MICROMANAGER_
 
 ### Reproduce the charts
 
-From the 0.2.0rc1 source checkout run `uv run --frozen python benchmarks/policy_cards.py`. The script generates 96 orders per profile, checks expected actions, then compares individual calls with one batch over a running stdio connection. It alternates six pairs after warming both methods. The timer includes local request and response handling. No Office app, mail account, model API or GPU is involved. [Explore the measurements](https://chadstthomas-svg.github.io/MicroManager/office.html#charts).
+To reproduce the original rc1 measurements, use the 0.2.0rc1 source checkout and run `uv run --frozen python benchmarks/policy_cards.py`. The script generates 96 orders per profile, checks expected actions, then compares individual calls with one batch over a running stdio connection. It alternates six pairs after warming both methods. The timer includes local request and response handling. No Office app, mail account, model API or GPU is involved. [Explore the measurements](https://chadstthomas-svg.github.io/MicroManager/office.html#charts).
