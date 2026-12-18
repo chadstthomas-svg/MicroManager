@@ -12,7 +12,7 @@ For the local development build, see [Check pictures at phone widths](asset-temp
 
 [Configure the source build and check its tool list](source-preview.md). For image review ask the assistant to audit all pictures and check the fitted width and zoom. Confirm the positions that contain photographs before requesting new PNGs. The [preview example](asset-templates.md#experimental-reference-free-review) explains how to use protected boxes and interpret holds. See [measured quality and device timings](photo-study.html).
 
-For a soft patch or visible JPEG blocks, try [selective review](asset-templates.md#selective-review-for-isolated-damage). Ask for a separate preview with a new prefix. Keep the original image when the tool flags it. Check the changed area and nearby fine detail before embedding anything.
+For compressed photos without a clean original, try [precision review](asset-templates.md#reference-free-jpeg-checks). On a timeout, [repeat the same job](asset-templates.md#recover-a-preview-after-a-timeout) with its original prefix. For a soft patch or visible JPEG blocks, try [selective review](asset-templates.md#selective-review-for-isolated-damage). Ask for a separate preview with a new prefix. Keep the original image when the tool flags it. Check the changed area and nearby fine detail before embedding anything.
 
 For a document with web pictures, try “Use the full-size photo from this approved page, credit its author and embed it in the PowerPoint, Word and PDF copies. Reopen each one and flag external or missing pictures before sharing.” See [portable pictures](asset-templates.md#make-pictures-travel-with-the-file) for setup and the limits of the audit.
 

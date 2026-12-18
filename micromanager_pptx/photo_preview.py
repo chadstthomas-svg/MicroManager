@@ -3,7 +3,7 @@
 import io
 import re
 import time
-from functools import lru_cache
+from functools import lru_cache, wraps
 from pathlib import Path
 from typing import Literal
 
@@ -15,6 +15,8 @@ from .lifecycle import digest, snapshot
 from .local_quality import PIN as QUALITY_PIN
 from .local_quality import local_restore, locate, require_support
 from .picture_sources import DisplayTarget, NeedInput, Source, option
+from .precision import detect, precision_restore
+from .preview_jobs import submit
 from .region_policy import ProtectedBox, adapt, protection
 from .selective import evidence as spatial_evidence
 from .selective import selective_restore
@@ -201,12 +203,46 @@ def preview_photo(
     min_ppi: int = 1,
     backend: Literal["auto", "cpu", "gpu", "npu", "ncs1", "ncs2", "dual"] = "auto",
     expected_previews: int = 1,
-    method: Literal["regional", "local", "selective"] = "regional",
+    method: Literal["regional", "local", "selective", "precision"] = "regional",
+    wait_ms: int | None = None,
 ) -> dict[str, object]:
-    """Create new local PNG previews of explicitly approved photographs from an audited PPTX, DOCX or PDF. Supply a plain filename, its SHA-256, expected_count, 1-4 photo policies with allow_enhance true, display and a new simple prefix. Rejects uncertain or likely harmful previews. Optional reference requires a pinned, aligned clean target. Skips adequate and resizable images. Never modifies documents. Use method=local to detect defects per region and estimate improvement without a reference. Without a reference, local mode requires support from at least two blur or mixed regions covering half the grid. Experimental method=selective adds a second check for isolated blur and JPEG blocking when local support is weak. Selective deblocking requires a clean reference. Default regional uses the whole-photo decision. Use protect for normalized regions or protected_logo for a pinned sample. Automatic region detection is best effort. Auto uses the local CPU without a calibrated driver. expected_previews estimates similar work in this session, never schedules extra previews. Other backends need an installed local driver. compare requests the separately installed local research benchmark, only for its registered fixtures."""
+    """Create new local PNG previews of explicitly approved photographs from an audited PPTX, DOCX or PDF. Supply a plain filename, its SHA-256, expected_count, 1-4 photo policies with allow_enhance true, display and a new simple prefix. Rejects uncertain or likely harmful previews. Optional reference requires a pinned, aligned clean target. Skips adequate and resizable images. Never modifies documents. Use method=local to detect defects per region and estimate improvement without a reference. Without a reference, local mode requires support from at least two blur or mixed regions covering half the grid. Experimental method=selective adds a second check for isolated blur and JPEG blocking when local support is weak. Selective deblocking requires a clean reference. Experimental method=precision checks JPEG seams without a reference and tightens blur masks. For recoverable jobs set wait_ms from 0 to 20000. The MCP defaults to 15000. On pending or lost responses repeat the same call with the same prefix, only changing wait_ms. A recovered result reports zero new writes. Default regional uses the whole-photo decision. Use protect for normalized regions or protected_logo for a pinned sample. Automatic region detection is best effort. Auto uses the local CPU without a calibrated driver. expected_previews estimates similar work in this session, never schedules extra previews. Other backends need an installed local driver. compare requests the separately installed local research benchmark, only for its registered fixtures."""
+    params = locals().copy()
+    params.pop("wait_ms")
+    if wait_ms is None and method != "precision":
+        return _run_preview(**params)
+    return submit(
+        _run_preview,
+        params,
+        15000 if wait_ms is None else wait_ms,
+        MODEL + QUALITY_PIN + "precision-v2",
+    )
+
+
+@wraps(preview_photo)
+def managed_preview(**kwargs):
+    """Give MCP clients bounded waits for all preview methods."""
+    if kwargs.get("wait_ms") is None:
+        kwargs["wait_ms"] = 15000
+    return preview_photo(**kwargs)
+
+
+def _run_preview(
+    source: str,
+    expected_sha256: str,
+    display: DisplayTarget,
+    policies: list[PreviewPolicy],
+    prefix: str,
+    expected_count: int,
+    compare: bool = False,
+    min_ppi: int = 1,
+    backend: Literal["auto", "cpu", "gpu", "npu", "ncs1", "ncs2", "dual"] = "auto",
+    expected_previews: int = 1,
+    method: Literal["regional", "local", "selective", "precision"] = "regional",
+) -> dict[str, object]:
     requested = time.perf_counter()
-    if method not in ("regional", "local", "selective"):
-        raise ValueError("Choose selective, local or regional photo review")
+    if method not in ("regional", "local", "selective", "precision"):
+        raise ValueError("Choose precision, selective, local or regional photo review")
     if type(expected_previews) is not int or not 1 <= expected_previews <= 1024:
         raise ValueError("Estimate between 1 and 1024 previews")
     if backend not in ("auto", "cpu", "gpu", "npu", "ncs1", "ncs2", "dual") or (
@@ -240,7 +276,11 @@ def preview_photo(
         "results": results,
         "model_sha256": MODEL,
         "method": method,
-        **({"quality_sha256": QUALITY_PIN} if method in ("local", "selective") else {}),
+        **(
+            {"quality_sha256": QUALITY_PIN}
+            if method in ("local", "selective", "precision")
+            else {}
+        ),
         "limits": "Preview only. Check fine details and compression artifacts against the original. JPEG artifacts may get worse.",
     }
     if "recommendations" not in advice:
@@ -272,7 +312,7 @@ def preview_photo(
         # An opted-in local examination can revisit a whole-image classification.
         # Geometry, duplicates, placement or missing evidence must still stop the operation.
         if (
-            method in ("local", "selective")
+            method in ("local", "selective", "precision")
             and item["action"] == "flag"
             and item.get("reason") == "no_clear_defect"
             and item.get("required_pixels")
@@ -321,11 +361,13 @@ def preview_photo(
         protected = protection(base, getattr(policy, "protect", []), logo_bytes)
         item["mask_ms"] = round((time.perf_counter() - mask_start) * 1000, 3)
         locations = maps = None
-        if method in ("local", "selective"):
+        if method in ("local", "selective", "precision"):
             item["candidate"] = method
             tick = time.perf_counter()
             locations = locate(native, w, h)
-            if method == "selective":
+            if method == "precision":
+                maps = detect(native, w, h)
+            elif method == "selective":
                 maps = spatial_evidence(native, w, h)
             item["detect_ms"] = round((time.perf_counter() - tick) * 1000, 3)
 
@@ -341,6 +383,13 @@ def preview_photo(
             maps=maps,
             unpaired=ref is None or compare,
         ):
+            if method == "precision":
+                adjusted, info, decision = precision_restore(
+                    base, data, locations, protected, maps
+                )
+                if unpaired:
+                    decision = selective_release(decision, paired=False)
+                return encode(adjusted), info, decision
             if method == "selective":
                 adjusted, info, decision = selective_restore(
                     base, data, locations, protected, maps
@@ -372,7 +421,7 @@ def preview_photo(
                 expected_previews,
                 base,
                 tiles,
-                None if method in ("local", "selective") else channel,
+                None if method in ("local", "selective", "precision") else channel,
             )
             png, item["regions"], decision = refine(raw)
         result = pixels(png)
@@ -413,7 +462,7 @@ def preview_photo(
             evidence = item["comparison"]
             decision = veto(decision, evidence["baseline"], evidence["cpu_candidate"])
             decision["basis"] = "paired_benchmark"
-        if method == "selective":
+        if method in ("selective", "precision"):
             decision = selective_release(decision, paired=ref is not None or compare)
         item["quality"] = decision
         item["analysis_ms"] = round((time.perf_counter() - start) * 1000, 3)

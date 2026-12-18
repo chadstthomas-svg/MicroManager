@@ -18,6 +18,16 @@ On Windows add `--extra ocr` to each `uv run` invocation to match the protection
 - Each set has 24 source photographs and 192 related cases. The final rule was informed by the replay set. Keep the confirmation set separate. The replay command tests the final rule on the earlier cohort. The discarded prototype is described in the [study](../docs/photo-study.html#selective).
 - This CPU experiment measures the image decision in isolation. It omits document eligibility, startup and the private hardware workers. The live experiment used six documents with four placements each, drawn from the corresponding CPU cases. Those placements are a subset of the 192, not additional independent trials.
 
+## Precision review
+
+For the next 24 validation images, use the ordered `PHOTOS` list in [precision_audit.py](precision_audit.py). The same eight conditions, references and scoring apply. Use a fresh output directory.
+
+```sh
+uv run --frozen --extra assets --extra onnx --extra observer python research/precision_audit.py /path/to/DIV2K_valid_HR /path/to/new-precision
+```
+
+On Windows add `--extra ocr`. The script compares the deployed `selective` mode with `precision` without any clean reference at decision time. For approved cases only, sum `outside` and `changed` within each method for the three localized blur shapes. The script runs the **final focus safeguard**. The earlier, frozen comparison preceded that safeguard. Its 84 useful approvals and one error must be kept separate from the 80 useful approvals and zero errors measured on replay.
+
 ## Dataset credit
 
 E. Agustsson and R. Timofte, NTIRE 2017 Challenge on Single Image Super-Resolution, Dataset and Study. R. Timofte et al., Methods and Results. CVPR Workshops 2017. The repository includes no dataset images.

@@ -238,7 +238,7 @@ The detector estimates clean, JPEG, blurred or mixed content for each region fro
 - With a pinned clean reference the model still needs to support the proposed changes. The paired check compares the whole candidate with the resize. It can veto a candidate. Local mode never substitutes an unprotected fixed correction.
 - `mask_ms` covers protection. `detect_ms` covers local detection. `elapsed_ms` covers the complete tool request including document processing. The optional research comparison includes diagnostics and multiple device trials in that total.
 
-The local model and accelerated restoration use the same safety boundaries as other previews. A reference-free approval can still be wrong. If a client times out, check for existing files and verify their hashes before retrying with a new prefix. Inspect lettering, faces, fine texture and the joins between corrected and untouched regions before using a preview. Reconnect the client after upgrading the server to refresh its tool schema.
+The local model and accelerated restoration use the same safety boundaries as other previews. A reference-free approval can still be wrong. On timeout, [recover the original preview request](#recover-a-preview-after-a-timeout). Inspect lettering, faces, fine texture and the joins between corrected and untouched regions before using a preview. Reconnect the client after upgrading the server to refresh its tool schema.
 
 #### Selective review for isolated damage
 
@@ -251,6 +251,25 @@ For an approved photograph in the preceding example, change the top-level option
 `quality.reason` gives `predicted_gain`, `isolated_blur` or `jpeg_grid` on success. For a localized correction, `regions.applied` lists changed locations by one-based grid index. `first_pass_cells` and `first_pass_applied` inside `regions` describe the earlier candidate. They do not describe the released mask. On a hold, inspect `regions.second_pass` for the second check when present. Spatial support and changed fractions are proportions, not confidence estimates.
 
 Check the edges of the affected area against the original at the requested zoom. Resampled JPEG grids, intentional soft focus and small or irregular defects remain hard to distinguish. The [photo study](photo-study.html#selective) includes the failed first attempt and the [CPU evaluation script](../research/selective_audit.py) uses only local files.
+
+#### Reference-free JPEG checks
+
+Set `"method": "precision"` in the preview example above. The default is still `regional`. Precision mode looks for a repeating quantization pattern across six luminance frequency bands and checks for jumps at 8-pixel block boundaries in both directions. Where neighboring pixels are quiet, it limits the learned correction to the direction and strength supported by the seam. The result must reduce edge discontinuities without excessive changes inside blocks.
+
+- `verified_seams` means the candidate passed the image-only checks. Inspect lettering, skin texture and legitimate grid lines before embedding it. `quality.seam_reduction` describes the measured reduction at selected edges. It is not a probability of improvement.
+- `jpeg_requires_reference` holds a legacy deblocking proposal that lacks independent seam evidence. If a clean aligned reference is available, pin it on the policy. A supplied reference must confirm improvements in both PSNR and SSIM.
+- `possible_intentional_focus` holds sharpening when soft areas are spread across the picture alongside strong fine detail. This protects backgrounds in shallow depth-of-field photos and can withhold useful corrections.
+- Small, cropped, rotated or recompressed pictures can lack an aligned JPEG grid. Check the original or choose a better source. Precision mode does not authorize an edit to the document.
+
+#### Recover a preview after a timeout
+
+A local MCP call to `preview_photo` waits up to 15 seconds for the worker by default. Set `wait_ms` from 0 through 20000 to change the wait. This limits the wait for a result. It does not cancel the work.
+
+1. Choose a new prefix for a new job and keep the original tool arguments. If you see `pending` or lose the response, repeat the same call with the **same prefix**. Only `wait_ms` may change. Wait at least `retry_after_ms` between polls. Allow the active preview to finish before starting another.
+2. A recovered response reports `writes: 0` and `original_writes` for the initial run. Check preview filenames and SHA-256 values. A new process may return a compact receipt with only saved positions and hashes. A missing diagnostic is not an approval.
+3. If the source, linked inputs or outputs changed, recovery stops. If the server died before completing the receipt, check for partial output. An unresolved reservation reports an error after ten minutes. Never assume a timed-out operation failed or delete an existing file to force a retry.
+
+Full results are held temporarily in the server process. A local SQLite receipt under `MicroManager/preview-receipts` in the user application cache stores request hashes, time, positions and output hashes. It contains no photos or document text. Receipts expire after 24 hours on subsequent use. Keep the approved output folder unchanged through recovery. The optional local hardware adapter reuses healthy workers in the same server and releases them after three minutes of inactivity or on shutdown. A new client process starts cold.
 
 #### Protect important details
 

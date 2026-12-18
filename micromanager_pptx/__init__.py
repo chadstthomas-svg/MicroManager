@@ -19,7 +19,7 @@ from .assets import (
 from .decks import compare_pptx, inspect_pptx
 from .documents import inspect_office
 from .hub import artifact
-from .photo_preview import preview_photo
+from .photo_preview import managed_preview as preview_photo
 from .router import Observation, example, score
 from .slides import create_pptx, pptx_workspace, review_pptx
 from .suite import review_policy, runtime_info, score_batch
@@ -46,7 +46,7 @@ def create_server(http=False, port=8000):
         json_response=True,
         instructions="Numeric scoring only. Never invent observations."
         if http
-        else "For PowerPoint evaluation start with review_pptx. Use pptx_workspace for approved paths. Use review_asset for other files. Never search config, copy inputs or invent signals. For requested public images use source_web_image on a requested public page or web_image_options and import_web_image only when approved. For automatic sourcing use section image_requests with approved candidates or an image_library and pin the plan. Never guess usage rights. Check audit_pictures with expected_count and min_ppi. Never use a URL as a picture. Pass approved local picture names to plan_asset and create_asset, preserve returned version pins. Resolve needs_input first. Use audit_pictures before sharing. For requested repairs call repair_pictures on a new copy with the audit SHA and only explicitly approved images or reference. Use recommend_pictures for read-only phone-width and zoom decisions. Prefer resize within the allowed budget. Use preview_photo only for explicitly approved photo previews with a new filename prefix. Never assume a proposed enhancement grants permission. Never fetch document links. Only create templates on request. Improve a copy with improve_asset. Never overwrite.",
+        else "For PowerPoint evaluation start with review_pptx. Use pptx_workspace for approved paths. Use review_asset for other files. Never search config, copy inputs or invent signals. For requested public images use source_web_image on a requested public page or web_image_options and import_web_image only when approved. For automatic sourcing use section image_requests with approved candidates or an image_library and pin the plan. Never guess usage rights. Check audit_pictures with expected_count and min_ppi. Never use a URL as a picture. Pass approved local picture names to plan_asset and create_asset, preserve returned version pins. Resolve needs_input first. Use audit_pictures before sharing. For requested repairs call repair_pictures on a new copy with the audit SHA and only explicitly approved images or reference. Use recommend_pictures for read-only phone-width and zoom decisions. Prefer resize within the allowed budget. Use preview_photo only for explicitly approved photo previews with a new filename prefix. If pending or timed out, repeat the identical preview_photo request including its prefix. Never assume a proposed enhancement grants permission. Never fetch document links. Only create templates on request. Improve a copy with improve_asset. Never overwrite.",
     )
     writers = (
         create_pptx,

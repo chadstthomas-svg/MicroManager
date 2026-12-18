@@ -64,7 +64,7 @@ Optional dependencies still apply when a tool is listed. [Document evidence](lif
 2. For new assets, use [plan_asset](asset-templates.md#preview-the-layouts). Resolve missing inputs, pin chosen images and create only a new file. Save a reusable template only on request.
 3. For sharing, [audit and repair](asset-templates.md#repair-pictures-on-a-new-copy) a copy. Reopen the output with network access disabled. Check appearance and the expected number of pictures.
 4. For phone displays, [recommend_pictures](asset-templates.md#check-pictures-at-phone-widths) uses fitted page width and zoom. Prefer a permitted frame resize or a better approved source. Request a [photo preview](asset-templates.md#preview-a-photograph) only for confirmed photos.
-5. For experimental local defect detection, see the [quality study](photo-study.html) and [reference-free review](asset-templates.md#experimental-reference-free-review). For fine texture and JPEG blocks, [opt in to selective review](asset-templates.md#selective-review-for-isolated-damage). Inspect any preview before embedding it.
+5. For experimental local defect detection, see the [quality study](photo-study.html) and [reference-free review](asset-templates.md#experimental-reference-free-review). For fine texture and JPEG blocks, [opt in to selective review](asset-templates.md#selective-review-for-isolated-damage). For [JPEG verification without an original](asset-templates.md#reference-free-jpeg-checks), use precision mode. [Recover a pending preview](asset-templates.md#recover-a-preview-after-a-timeout) with the original arguments and prefix. Inspect any preview before embedding it.
 
 ## Troubleshooting
 
