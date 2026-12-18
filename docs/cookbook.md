@@ -8,6 +8,10 @@ For local image review, see [Check pictures at phone widths](asset-templates.md#
 
 The Office preview exposes 14 tools over stdio by default. The stable 0.1.1 installer provides four PowerPoint tools. [Browse the five model cards and ZIPs](https://chadstthomas-svg.github.io/MicroManager/office.html). The four experimental policy packs share a classifier. They check structured records supplied by the caller.
 
+## Recorded examples
+
+[Watch all six recordings](https://chadstthomas-svg.github.io/MicroManager/watch.html) or jump to [a PDF repair](https://chadstthomas-svg.github.io/MicroManager/watch.html#Repair) and [the 96-order comparison](https://chadstthomas-svg.github.io/MicroManager/watch.html#Office). Each example includes the measured results and a downloadable MP4.
+
 ## Local document and photo review
 
 [Configure the preview and check its tool list](source-preview.md). For image review ask the assistant to audit all pictures and check the fitted width and zoom. Confirm the positions that contain photographs before requesting new PNGs. The [preview example](asset-templates.md#experimental-reference-free-review) explains how to use protected boxes and interpret holds. See [measured quality and device timings](photo-study.html).

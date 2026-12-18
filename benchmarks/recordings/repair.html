@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Offline picture check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:22px "Segoe UI",sans-serif;color:#081a37;background:#f8f6ef}
+header,footer,section,article>div{display:flex;align-items:center;justify-content:space-between}
+header{padding:0 58px;background:#07142c;color:#fff8e5;height:81px;font-size:21px}
+header b{display:flex;align-items:center;font:bold 32px Georgia}header img{margin-right:12px;width:42px}header span{color:#ffda93}
+main{padding:30px 55px 0}h1{font:bold 49px Georgia;margin:0 0 8px;letter-spacing:-1px}
+p{margin:0;color:#40546b}section{gap:26px;margin-top:24px}
+article{flex:1;min-width:0}
+article>div{font-weight:650;font-size:24px;margin-bottom:11px}
+article span{color:#a3421b;font-size:19px}article+article span{color:#006558}
+article img{border-radius:5px;width:100%;border:1px solid #d5d8db;box-shadow:0 5px 0 #0d203708;background:white}
+footer{background:#07142c;color:#fff;padding:0 55px;position:absolute;bottom:0;height:98px;width:100%;font-size:22px}footer b{color:#ffd281;font:bold 32px Georgia}
+</style>
+<header><b><img src="../../docs/assets/star.svg" alt="">Tablinum</b><span>MicroManager  /  PDF repair</span></header>
+<main><h1>Will the chart survive offline sharing?</h1><p>One missing image. An approved original is available for recovery.</p>
+<section><article><div>As received<span id="a">Opening PDF</span></div><img id="before" alt="PDF before repair"></article><article><div>MicroManager copy<span id="b">Awaiting audit</span></div><img id="after" alt="PDF copy"></article></section>
+</main><footer><b id="headline">A missing chart can look like empty space</b><span id="caption">Local PDF check · rc2</span></footer>
+<script>
+function step(data){for(const [key,value] of Object.entries(data)){
+ const el=document.getElementById(key)
+ if(el.tagName==='IMG')el.src=value
+ else el.textContent=value
+}}
+</script></html>

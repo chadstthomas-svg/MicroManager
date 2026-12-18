@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Tablinum testing console</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:22px "Segoe UI",sans-serif;color:#081a37;background:#f8f6ef;font-variant-numeric:tabular-nums}
+header,footer,article>div,.rail{display:flex;align-items:center;justify-content:space-between}
+header{padding:0 58px;background:#07142c;color:#fff8e5;height:81px;font-size:21px;letter-spacing:.4px}
+header b{display:flex;align-items:center;font: bold 32px Georgia}header img{margin-right:12px;width:42px}header span{color:#ffda93}
+main{padding:31px 55px 0}h1{font: bold 52px/1.05 Georgia;margin:0 0 12px;letter-spacing:-1.5px}
+.rail{font-size:22px;color:#40546b}#mode{font-size:17px;font-weight:700;letter-spacing:2px;color:#006558}
+section{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+article{background:#fffefb;border:1px solid #d5d8db;border-radius:16px;padding:26px 31px 20px;box-shadow:0 5px 0 #0d203708;--accent:#9f5520}
+article+article{--accent:#007763}h2{font-size:28px;font-weight:650;line-height:1;margin:0}small{font-size:18px;color:var(--accent);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:24px 0 17px}
+i{height:18px;background:#e8e9e7;border-radius:3px}i.hit{background:var(--accent)}
+.clock{font-size:22px;color:#42536a}.clock b{font-size:34px;letter-spacing:-1px;color:var(--accent)}.clock em{font-size:20px;font-style:normal;letter-spacing:0}
+footer{background:#07142c;color:#fff;padding:0 55px;position:absolute;bottom:0;height:98px;width:100%;font-size:23px}footer b{color:#ffd281;font: bold 35px Georgia}footer span{font-weight:500}
+</style>
+<header><b><img src="../../docs/assets/star.svg" alt="">Tablinum</b><span id="brand"></span></header>
+<main><h1 id="title"></h1><div class="rail"><span id="hint"></span><span id="mode">READY</span></div>
+<section><article><div><h2>One at a time</h2><small>96 MCP calls</small></div><div class="grid"></div><div class="clock"><b></b><span></span></div></article>
+<article><div><h2>One batch</h2><small>1 MCP call</small></div><div class="grid"></div><div class="clock"><b></b><span></span></div></article></section>
+</main><footer><b id="headline">One set of inputs</b><span id="caption">Local CPU · Warm servers · rc2</span></footer>
+<script>
+const $=id=>document.getElementById(id),panels=Array.from(document.querySelectorAll('article'))
+function show(j,n,ms){
+ const panel=panels[j]
+ Array.from(panel.querySelectorAll('i')).forEach((tile,k)=>tile.className=k<n?'hit':'')
+ panel.querySelector('.clock b').innerHTML=(ms==null?'—':ms.toFixed(1))+' <em>ms</em>'
+ panel.querySelector('.clock span').textContent=n+' / 96 complete'
+}
+function setup(data){
+ $('title').textContent=data.title
+ $('hint').textContent=data.hint
+ $('brand').textContent='MicroManager  /  '+data.pack
+ $('headline').textContent='How much time does batching save?'
+ panels.forEach((p,i)=>{p.querySelector('.grid').innerHTML='<i></i>'.repeat(96);show(i,0,null)})
+}
+function live(data){
+ $('mode').textContent='LIVE  /  LOCAL MCP'
+ data.forEach((times,k)=>show(k,times.length,times.at(-1)))
+}
+function replay([times,length]){
+ const start=performance.now(),end=Math.max(...times.flat())
+ $('mode').textContent='SLOW REPLAY  /  '+(length/end).toFixed(1)+'×'
+ $('headline').textContent='Each tile is one decision'
+ $('caption').textContent='Clocks show elapsed time in the live run'
+ return new Promise(resolve=>{
+ function step(now){
+  const t=Math.max(0,Math.min(1,(now-start)/length))*end
+  times.forEach((list,j)=>show(j,list.filter(x=>x<=t+.0001).length,Math.min(t,list.at(-1))))
+  if(t<end)requestAnimationFrame(step)
+  else resolve()
+ }
+ requestAnimationFrame(step)
+ })
+}
+function done(times){
+ $('mode').textContent='VERIFIED  /  96 OF 96 MATCH'
+ $('headline').textContent=(times[0].at(-1)/times[1].at(-1)).toFixed(1)+'× faster in this run'
+ $('caption').textContent='95 fewer MCP calls   ·   0 changes to the files'
+}
+</script></html>

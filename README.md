@@ -2,6 +2,17 @@
 
 **[Office v0.2.0rc2](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.2.0rc2)** · **[Model library](https://chadstthomas-svg.github.io/MicroManager/office.html)** · **[Office cookbook](docs/cookbook.md)** · **[Runtime selection](docs/cookbook.md#choose-a-runtime)** · **[Client JSON](configs/preview.json)** · **[Codex TOML](configs/preview.toml)**
 
+## [Watch the six recordings](https://chadstthomas-svg.github.io/MicroManager/watch.html)
+
+| [96 individual calls vs. one batch](https://chadstthomas-svg.github.io/MicroManager/watch.html#Office) | [Restore a missing PDF chart](https://chadstthomas-svg.github.io/MicroManager/watch.html#Repair) |
+| --- | --- |
+| [![Two clocks show 481.0 ms and 18.9 ms](docs/recordings/Office.png)](https://chadstthomas-svg.github.io/MicroManager/watch.html#Office) | [![A blank chart area beside a repaired PDF](docs/recordings/Repair.png)](https://chadstthomas-svg.github.io/MicroManager/watch.html#Repair) |
+| One local run saved 95 MCP calls with 96 matching decisions. | The offline copy rendered exactly like the approved original. |
+
+[PowerPoint](https://chadstthomas-svg.github.io/MicroManager/watch.html#PPTX) · [Excel](https://chadstthomas-svg.github.io/MicroManager/watch.html#XLSX) · [Word](https://chadstthomas-svg.github.io/MicroManager/watch.html#DOCX) · [Outlook](https://chadstthomas-svg.github.io/MicroManager/watch.html#Outlook) · [Reproduce these runs](benchmarks/recordings)
+
+## Document workflows
+
 **[Source and verify pictures](docs/asset-templates.md#source-pictures-from-a-brief)** · Select approved alternatives, recover pictures from prior documents and check the final count, duplicates, resolution and cropping.
 
 **[Check pictures at phone widths](docs/asset-templates.md#check-pictures-at-phone-widths)** · Preview keep, replace, resize, enhance and flag decisions for PPTX, DOCX and PDF files with the experimental local model.

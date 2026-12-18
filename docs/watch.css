@@ -1,0 +1,34 @@
+*{box-sizing:border-box}
+:root{--navy:#07142c;--ink:#0a1d36;--green:#006558;--paper:#f9f7f1;--gold:#ffd281}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Segoe UI",system-ui,sans-serif}
+header,footer{background:var(--navy);color:#fff9e8}
+footer{text-align:center;padding:26px}
+a{color:var(--green);font-weight:650;text-underline-offset:4px}
+a:focus-visible,video:focus-visible{outline:4px solid #d5860f;outline-offset:4px}
+main,.bar{width:min(1240px,92%);margin:auto}
+.bar,.brand,nav,.downloads{display:flex;align-items:center;gap:22px}
+.bar{height:74px}.bar a{color:inherit;text-decoration:none}
+.bar a:hover{text-decoration:underline}
+.brand{margin-right:auto;gap:10px;font:bold 28px Georgia,serif}
+.intro{margin:40px 0 23px}
+h1,h2{font:bold 34px/1.08 Georgia,serif;letter-spacing:-.03em;margin:12px 0}
+h1{font-size:clamp(38px,4.2vw,64px)}
+.intro p{font-size:clamp(17px,1.65vw,21px);margin:12px 0 0}
+.kicker{font-size:14px;font-weight:750;letter-spacing:.13em;color:var(--green)}
+nav{gap:9px;flex-wrap:wrap;margin:0 0 26px}
+nav a{font-size:16px;text-decoration:none;padding:8px 18px;border-radius:40px;border:1px solid #bdc7cc;color:var(--ink)}
+nav a:not([aria-current]):hover{background:#e8ede8}
+nav [aria-current]{color:var(--gold);background:var(--navy);border-color:var(--navy)}
+.clip{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(285px,1fr);align-items:center;gap:3.4%;scroll-margin-top:120px;margin-bottom:40px}
+.clip[hidden]{display:none}
+.screen{padding:8px;border-radius:13px;background:var(--navy);box-shadow:0 9px 28px #0e27321c}
+video{display:block;width:100%;aspect-ratio:16/9;background:var(--navy)}
+p{color:#384c60}
+strong{display:block;font: bold 26px Georgia,serif;color:var(--green);padding-top:19px;border-top:1px solid #cdd5d5}
+strong+p{margin:8px 0 18px}
+.downloads{font-size:16px}
+aside{border-top:1px solid #bccaca;margin:32px 0 52px;padding:20px 0}
+aside p{max-width:90ch}
+aside h2{font-size:30px}
+@media(max-width:950px){.clip{display:block}.detail{margin-top:26px}.intro{margin-top:30px}.bar{gap:16px;font-size:15px}}
+@media(max-width:540px){.brand{font-size:21px;gap:5px}.brand img{width:27px;height:27px}.bar{height:60px;font-size:13px;gap:10px}nav{gap:6px}nav a{padding:7px 12px;font-size:14px}.screen{padding:3px;border-radius:6px}.detail h2{font-size:28px}.intro{margin-top:24px}.kicker{font-size:12px}.clip{margin-bottom:24px}.detail{margin-top:18px}}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'">
+<title>MicroManager in action · Tablinum</title>
+<meta name="description" content="Watch six recorded local MCP runs. Compare one-at-a-time and batched decisions, then check a repaired PDF without the source image.">
+<link rel="icon" href="assets/star.svg"><link rel="stylesheet" href="watch.css">
+</head><body>
+<header><div class="bar"><a class="brand" href="./"><img src="assets/star.svg" width="38" height="38" alt="">Tablinum</a><a href="office.html">Model library</a><a href="https://github.com/chadstthomas-svg/MicroManager">GitHub ↗</a></div></header>
+<main>
+<div class="intro"><div class="kicker">MICROMANAGER &nbsp; / &nbsp; v0.2.0rc2</div>
+<h1>See the difference side by side.</h1>
+<p>Watch a local MCP handle 96 decisions in one call or restore a missing chart before a PDF leaves your desk.</p></div>
+<nav aria-label="Choose a recording"><a href="#Office" data-target="Office">Office</a>
+<a href="#Repair" data-target="Repair">PDF repair</a>
+<a href="#PPTX" data-target="PPTX">PowerPoint</a>
+<a href="#XLSX" data-target="XLSX">Excel</a>
+<a href="#DOCX" data-target="DOCX">Word</a>
+<a href="#Outlook" data-target="Outlook">Outlook</a>
+</nav>
+<section class="clip" id="Office" aria-labelledby="head-Office">
+<div class="screen"><video controls playsinline preload="none" poster="recordings/Office.png" src="recordings/Office.mp4" aria-label="Office side-by-side recording" aria-describedby="summary-Office"></video></div>
+<div class="detail"><div class="kicker">01 &nbsp; / &nbsp; OFFICE</div><h2 id="head-Office">What changes across four apps?</h2>
+<div id="summary-Office"><p>The same 96 orders carry status fields for Excel, Word, PowerPoint and Outlook. The router checks which records need attention.</p><strong>25.4× faster in this run</strong><p>96 calls took 481.0 ms. One batch took 18.9 ms. All 96 decisions matched.</p></div>
+<div class="downloads"><a href="recordings/Office.mp4" download>MP4 ↓</a><a href="recordings/Office.json">Evidence JSON</a></div>
+</div></section>
+<section class="clip" id="Repair" aria-labelledby="head-Repair">
+<div class="screen"><video controls playsinline preload="none" poster="recordings/Repair.png" src="recordings/Repair.mp4" aria-label="PDF repair side-by-side recording" aria-describedby="summary-Repair"></video></div>
+<div class="detail"><div class="kicker">02 &nbsp; / &nbsp; PDF REPAIR</div><h2 id="head-Repair">Will the chart survive sharing?</h2>
+<div id="summary-Repair"><p>A controlled document has one missing chart. MicroManager checks an approved original and embeds the matching chart in a new copy.</p><strong>1 chart restored</strong><p>The copy opened in a folder by itself. The rendered page matched the approved original pixel for pixel. The damaged file stayed unchanged.</p></div>
+<div class="downloads"><a href="recordings/Repair.mp4" download>MP4 ↓</a><a href="recordings/Repair.json">Evidence JSON</a></div>
+</div></section>
+<section class="clip" id="PPTX" aria-labelledby="head-PPTX">
+<div class="screen"><video controls playsinline preload="none" poster="recordings/PPTX.png" src="recordings/PPTX.mp4" aria-label="PowerPoint side-by-side recording" aria-describedby="summary-PPTX"></video></div>
+<div class="detail"><div class="kicker">03 &nbsp; / &nbsp; POWERPOINT</div><h2 id="head-PPTX">Which slides need review?</h2>
+<div id="summary-PPTX"><p>The router scores synthetic slide observations. It defers when the source is missing and waits when the slide is moving.</p><strong>13.3× faster in this run</strong><p>96 calls took 449.4 ms. One batch took 33.8 ms. All 96 decisions matched.</p></div>
+<div class="downloads"><a href="recordings/PPTX.mp4" download>MP4 ↓</a><a href="recordings/PPTX.json">Evidence JSON</a></div>
+</div></section>
+<section class="clip" id="XLSX" aria-labelledby="head-XLSX">
+<div class="screen"><video controls playsinline preload="none" poster="recordings/XLSX.png" src="recordings/XLSX.mp4" aria-label="Excel side-by-side recording" aria-describedby="summary-XLSX"></video></div>
+<div class="detail"><div class="kicker">04 &nbsp; / &nbsp; EXCEL</div><h2 id="head-XLSX">Can one cent change the outcome?</h2>
+<div id="summary-XLSX"><p>The example checks invoices around an approval threshold. Even one cent can change whether an order needs a hold.</p><strong>26.8× faster in this run</strong><p>96 calls took 467.8 ms. One batch took 17.5 ms. All 96 decisions matched.</p></div>
+<div class="downloads"><a href="recordings/XLSX.mp4" download>MP4 ↓</a><a href="recordings/XLSX.json">Evidence JSON</a></div>
+</div></section>
+<section class="clip" id="DOCX" aria-labelledby="head-DOCX">
+<div class="screen"><video controls playsinline preload="none" poster="recordings/DOCX.png" src="recordings/DOCX.mp4" aria-label="Word side-by-side recording" aria-describedby="summary-DOCX"></video></div>
+<div class="detail"><div class="kicker">05 &nbsp; / &nbsp; WORD</div><h2 id="head-DOCX">Which revision applies?</h2>
+<div id="summary-DOCX"><p>The router weighs dated policy revisions against the status recorded for each order.</p><strong>26.9× faster in this run</strong><p>96 calls took 419.5 ms. One batch took 15.6 ms. All 96 decisions matched.</p></div>
+<div class="downloads"><a href="recordings/DOCX.mp4" download>MP4 ↓</a><a href="recordings/DOCX.json">Evidence JSON</a></div>
+</div></section>
+<section class="clip" id="Outlook" aria-labelledby="head-Outlook">
+<div class="screen"><video controls playsinline preload="none" poster="recordings/Outlook.png" src="recordings/Outlook.mp4" aria-label="Outlook side-by-side recording" aria-describedby="summary-Outlook"></video></div>
+<div class="detail"><div class="kicker">06 &nbsp; / &nbsp; OUTLOOK</div><h2 id="head-Outlook">Which approvals still count?</h2>
+<div id="summary-Outlook"><p>The example tests current, quoted and revoked approval evidence. The inputs are structured records. No mailbox is connected.</p><strong>30.4× faster in this run</strong><p>96 calls took 397.6 ms. One batch took 13.1 ms. All 96 decisions matched.</p></div>
+<div class="downloads"><a href="recordings/Outlook.mp4" download>MP4 ↓</a><a href="recordings/Outlook.json">Evidence JSON</a></div>
+</div></section>
+<aside><h2>What the clocks measure</h2>
+<p>Both sides use MicroManager on the same Windows machine. Each starts with a warm local CPU server. A client sends 96 synthetic inputs one at a time on the left and the same inputs in one batch on the right. The slow replay uses the recorded reply times. The clocks include MCP communication and processing.</p>
+<p>Each clip shows one run. The 95 saved calls are MCP requests. These timings do not measure AI token costs, model generation or the time to finish an Office task. The PDF recording shows a separate repair and verification workflow. All recordings are silent, with the steps and results on screen.</p>
+<a href="https://github.com/chadstthomas-svg/MicroManager/tree/main/benchmarks/recordings">Reproduce the recordings ↗</a> &nbsp; · &nbsp; <a href="https://github.com/chadstthomas-svg/MicroManager/blob/main/docs/source-preview.md">Try the preview ↗</a></aside>
+</main><footer>Tablinum &nbsp; · &nbsp; MicroManager for Office</footer><script src="watch.js"></script>
+</body></html>
