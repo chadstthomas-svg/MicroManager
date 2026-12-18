@@ -16,6 +16,8 @@ from .local_quality import PIN as QUALITY_PIN
 from .local_quality import local_restore, locate, require_support
 from .picture_sources import DisplayTarget, NeedInput, Source, option
 from .region_policy import ProtectedBox, adapt, protection
+from .selective import evidence as spatial_evidence
+from .selective import selective_restore
 from .visual_actions import PicturePolicy, recommend_pictures
 
 MODEL = "71428558d62b89dec693129a4237a0b1864148208ab75d81be99350f12012ac2"
@@ -181,6 +183,13 @@ def raw_preview(backend, expected, base, tiles, channel):
     )
 
 
+def selective_release(decision, *, paired):
+    """Hold a proposed deblocking edit until a clean reference validates it."""
+    if not paired and decision["accepted"] and decision["reason"] == "jpeg_grid":
+        return dict(decision, accepted=False, reason="jpeg_requires_reference")
+    return decision
+
+
 def preview_photo(
     source: str,
     expected_sha256: str,
@@ -192,12 +201,12 @@ def preview_photo(
     min_ppi: int = 1,
     backend: Literal["auto", "cpu", "gpu", "npu", "ncs1", "ncs2", "dual"] = "auto",
     expected_previews: int = 1,
-    method: Literal["regional", "local"] = "regional",
+    method: Literal["regional", "local", "selective"] = "regional",
 ) -> dict[str, object]:
-    """Create new local PNG previews of explicitly approved photographs from an audited PPTX, DOCX or PDF. Supply a plain filename, its SHA-256, expected_count, 1-4 photo policies with allow_enhance true, display and a new simple prefix. Rejects uncertain or likely harmful previews. Optional reference requires a pinned, aligned clean target. Skips adequate and resizable images. Never modifies documents. Use method=local to detect defects per region and estimate improvement without a reference. Without a reference, local mode requires support from at least two blur or mixed regions covering half the grid. Default regional uses the whole-photo decision. Use protect for normalized regions or protected_logo for a pinned sample. Automatic region detection is best effort. Auto uses the local CPU without a calibrated driver. expected_previews estimates similar work in this session, never schedules extra previews. Other backends need an installed local driver. compare requests the separately installed local research benchmark, only for its registered fixtures."""
+    """Create new local PNG previews of explicitly approved photographs from an audited PPTX, DOCX or PDF. Supply a plain filename, its SHA-256, expected_count, 1-4 photo policies with allow_enhance true, display and a new simple prefix. Rejects uncertain or likely harmful previews. Optional reference requires a pinned, aligned clean target. Skips adequate and resizable images. Never modifies documents. Use method=local to detect defects per region and estimate improvement without a reference. Without a reference, local mode requires support from at least two blur or mixed regions covering half the grid. Experimental method=selective adds a second check for isolated blur and JPEG blocking when local support is weak. Selective deblocking requires a clean reference. Default regional uses the whole-photo decision. Use protect for normalized regions or protected_logo for a pinned sample. Automatic region detection is best effort. Auto uses the local CPU without a calibrated driver. expected_previews estimates similar work in this session, never schedules extra previews. Other backends need an installed local driver. compare requests the separately installed local research benchmark, only for its registered fixtures."""
     requested = time.perf_counter()
-    if method not in ("regional", "local"):
-        raise ValueError("Choose local or regional photo review")
+    if method not in ("regional", "local", "selective"):
+        raise ValueError("Choose selective, local or regional photo review")
     if type(expected_previews) is not int or not 1 <= expected_previews <= 1024:
         raise ValueError("Estimate between 1 and 1024 previews")
     if backend not in ("auto", "cpu", "gpu", "npu", "ncs1", "ncs2", "dual") or (
@@ -231,7 +240,7 @@ def preview_photo(
         "results": results,
         "model_sha256": MODEL,
         "method": method,
-        **({"quality_sha256": QUALITY_PIN} if method == "local" else {}),
+        **({"quality_sha256": QUALITY_PIN} if method in ("local", "selective") else {}),
         "limits": "Preview only. Check fine details and compression artifacts against the original. JPEG artifacts may get worse.",
     }
     if "recommendations" not in advice:
@@ -263,7 +272,7 @@ def preview_photo(
         # An opted-in local examination can revisit a whole-image classification.
         # Geometry, duplicates, placement or missing evidence must still stop the operation.
         if (
-            method == "local"
+            method in ("local", "selective")
             and item["action"] == "flag"
             and item.get("reason") == "no_clear_defect"
             and item.get("required_pixels")
@@ -311,11 +320,13 @@ def preview_photo(
         mask_start = time.perf_counter()
         protected = protection(base, getattr(policy, "protect", []), logo_bytes)
         item["mask_ms"] = round((time.perf_counter() - mask_start) * 1000, 3)
-        locations = None
-        if method == "local":
-            item["candidate"] = "local"
+        locations = maps = None
+        if method in ("local", "selective"):
+            item["candidate"] = method
             tick = time.perf_counter()
             locations = locate(native, w, h)
+            if method == "selective":
+                maps = spatial_evidence(native, w, h)
             item["detect_ms"] = round((time.perf_counter() - tick) * 1000, 3)
 
         ref = getattr(policy, "reference", None)
@@ -327,8 +338,14 @@ def preview_photo(
             channel=channel,
             protected=protected,
             locations=locations,
+            maps=maps,
             unpaired=ref is None or compare,
         ):
+            if method == "selective":
+                adjusted, info, decision = selective_restore(
+                    base, data, locations, protected, maps
+                )
+                return encode(adjusted), info, decision
             if locations is not None:
                 adjusted, info, decision = local_restore(
                     base, data, locations, protected
@@ -355,7 +372,7 @@ def preview_photo(
                 expected_previews,
                 base,
                 tiles,
-                None if method == "local" else channel,
+                None if method in ("local", "selective") else channel,
             )
             png, item["regions"], decision = refine(raw)
         result = pixels(png)
@@ -396,6 +413,8 @@ def preview_photo(
             evidence = item["comparison"]
             decision = veto(decision, evidence["baseline"], evidence["cpu_candidate"])
             decision["basis"] = "paired_benchmark"
+        if method == "selective":
+            decision = selective_release(decision, paired=ref is not None or compare)
         item["quality"] = decision
         item["analysis_ms"] = round((time.perf_counter() - start) * 1000, 3)
         if not decision["accepted"]:

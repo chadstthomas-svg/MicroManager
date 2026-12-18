@@ -238,7 +238,19 @@ The detector estimates clean, JPEG, blurred or mixed content for each region fro
 - With a pinned clean reference the model still needs to support the proposed changes. The paired check compares the whole candidate with the resize. It can veto a candidate. Local mode never substitutes an unprotected fixed correction.
 - `mask_ms` covers protection. `detect_ms` covers local detection. `elapsed_ms` covers the complete tool request including document processing. The optional research comparison includes diagnostics and multiple device trials in that total.
 
-The local model and accelerated restoration use the same safety boundaries as other previews. A reference-free approval can still be wrong. Inspect lettering, faces, fine texture and the joins between corrected and untouched regions before using a preview. Reconnect the client after upgrading the server to refresh its tool schema.
+The local model and accelerated restoration use the same safety boundaries as other previews. A reference-free approval can still be wrong. If a client times out, check for existing files and verify their hashes before retrying with a new prefix. Inspect lettering, faces, fine texture and the joins between corrected and untouched regions before using a preview. Reconnect the client after upgrading the server to refresh its tool schema.
+
+#### Selective review for isolated damage
+
+For an approved photograph in the preceding example, change the top-level option to `"method": "selective"` and use a new prefix. The setting is opt-in. The default is still `regional`. The same placement checks, protection masks, reference veto and write limits apply. Only the spatial decision rules change. There are no new model weights.
+
+1. Keep the broad correction only if the local vote passes, every grid cell is labeled blur and the native photo provides enough spatial support.
+2. Otherwise inspect 23- and 39-pixel neighborhoods. A finer blur mask needs both a classifier vote and a loss of fine texture. A separate mask checks for unusually strong edges along the JPEG block grid. Prefer detail recovery where blur is well supported. Try deblocking only when blur evidence is low.
+3. Taper the edit, preserve protected pixels, and hold weak or negligible changes. A native side below 48 pixels provides insufficient spatial evidence. The selective JPEG branch requires a pinned clean reference. Without it, `jpeg_requires_reference` holds the preview. The reference must confirm both PSNR and SSIM gains. Any proposed correction can be vetoed by a supplied reference.
+
+`quality.reason` gives `predicted_gain`, `isolated_blur` or `jpeg_grid` on success. For a localized correction, `regions.applied` lists changed locations by one-based grid index. `first_pass_cells` and `first_pass_applied` inside `regions` describe the earlier candidate. They do not describe the released mask. On a hold, inspect `regions.second_pass` for the second check when present. Spatial support and changed fractions are proportions, not confidence estimates.
+
+Check the edges of the affected area against the original at the requested zoom. Resampled JPEG grids, intentional soft focus and small or irregular defects remain hard to distinguish. The [photo study](photo-study.html#selective) includes the failed first attempt and the [CPU evaluation script](../research/selective_audit.py) uses only local files.
 
 #### Protect important details
 

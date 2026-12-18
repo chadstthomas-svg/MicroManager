@@ -60,6 +60,7 @@ bundle = package(
             "micromanager_pptx/artifact_trees.json",
             "micromanager_pptx/region_policy.py",
             "micromanager_pptx/local_quality.py",
+            "micromanager_pptx/selective.py",
             "micromanager_pptx/local_trees.json",
             "micromanager_pptx/quality_features.py",
             "micromanager_pptx/region_strength.json",

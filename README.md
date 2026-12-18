@@ -20,7 +20,7 @@
 
 [Install the current source in ZCode or Codex](docs/source-preview.md) for document creation, templates, image sourcing, repair and local photo review. The checkout exposes 14 standard stdio tools and up to 24 with explicit opt-ins. The published packages below predate these additions.
 
-[Photo quality study](docs/photo-study.html) covers classification by region, the cost of withholding uncertain corrections and the difference between warm device timing and a complete request. Use [the photo cookbook](docs/asset-templates.md#experimental-reference-free-review) for inputs, protections and limits. Accelerator comparisons require a separate local driver.
+[Photo quality study](docs/photo-study.html) covers classification by region, the cost of withholding uncertain corrections and the difference between warm device timing and a complete request. Use [the photo cookbook](docs/asset-templates.md#experimental-reference-free-review) for inputs, protections and limits. Try [selective review for isolated damage](docs/asset-templates.md#selective-review-for-isolated-damage) or [reproduce the CPU comparison](research/README.md). Accelerator comparisons require a separate local driver.
 
 ## Office experimental preview
 
