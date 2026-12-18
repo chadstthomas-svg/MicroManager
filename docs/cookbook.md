@@ -4,7 +4,21 @@
 
 [Stable PowerPoint installer](../README.md#installation) · [Public PowerPoint tree](https://huggingface.co/tablinum/MicroManager-PPTX) · [Runtime choices](#choose-a-runtime)
 
+For the local development build, see [Check pictures at phone widths](asset-templates.md#check-pictures-at-phone-widths). Confirm that your client lists `recommend_pictures` before using this workflow.
+
 [Download the Office prerelease](https://github.com/chadstthomas-svg/MicroManager/releases/tag/v0.2.0rc1) for eight local tools. The stable 0.1.1 installer provides four PowerPoint tools. [Browse the five model cards and ZIPs](https://chadstthomas-svg.github.io/MicroManager/office.html). The four experimental policy packs share a classifier. They check structured records supplied by the caller.
+
+## Local source preview
+
+[Configure the source build and check its tool list](source-preview.md). For image review ask the assistant to audit all pictures and check the fitted width and zoom. Confirm the positions that contain photographs before requesting new PNGs. The [preview example](asset-templates.md#experimental-reference-free-review) explains how to use protected boxes and interpret holds. See [measured quality and device timings](photo-study.html).
+
+For a document with web pictures, try “Use the full-size photo from this approved page, credit its author and embed it in the PowerPoint, Word and PDF copies. Reopen each one and flag external or missing pictures before sharing.” See [portable pictures](asset-templates.md#make-pictures-travel-with-the-file) for setup and the limits of the audit.
+
+[Create templates, populate new assets and check corrections](asset-templates.md) across PowerPoint, PDF, Word, Excel and email.
+
+Try asking “Preview a presentation using Showcase.potx. Choose a layout for each slide and tell me which tables need more space. Do not save a file.” The local MCP can call `plan_asset` with the proposed sections. If a section returns `needs_input`, use the reported capacity to fix that section before creating the file. See [automatic layouts and approved images](asset-templates.md#preview-the-layouts).
+
+For a file-level audit, a measured comparison or a new editable deck, use the [PowerPoint workflow](powerpoint-workflow.md). It includes setup and example requests.
 
 ## First run
 
@@ -132,6 +146,18 @@ Leave `runtime` on `auto`. For the policy packs, the MCP starts with checked JSO
 For DirectML on Windows, install `onnxruntime-directml` in a separate environment in place of the standard ONNX package. The two distributions supply the same module. For example, use `uv run --frozen --with onnxruntime-directml micromanager`. Keep this command in the client configuration for that environment. Python process architecture and OS architecture can differ. A detected NPU does not ensure that its provider can compile this graph. No TPU delegate or Edge TPU artifact is included. The GGUF file is a tensor container for this model and is incompatible with chat model loaders.
 
 The PowerPoint tree is different. `score_batch` supports JSON and verified ONNX scoring for up to 256 measured slides. Auto uses the direct tree. Missing approved sources defer and moving observations abstain. No observations are manufactured from raw PPTX, DOCX, XLSX or EML files.
+
+## Create documents from an approved picture library
+
+Ask the MCP client to create the same illustrated brief as a presentation, a Word document and a PDF. Give each section one required image subject and supply a local approved library. Request a separate plan for each format, a minimum of 120 PPI at placement size, matching source digests and visible credits. Require the full picture in each frame. If a subject has no valid choice, request the missing asset.
+
+Use `source_web_image` when the user has specified a public page and image subject. Host approvals are scoped to the local server session. Preserve the import receipt. For a local brief, `plan_asset` and `create_asset` work without any web permission. Check the finished files with `audit_pictures` using both `expected_count` and `min_ppi`. See the [brief and library examples](asset-templates.md#source-pictures-from-a-brief).
+
+## Repair a presentation before sharing
+
+Ask the MCP client to audit `Draft.pptx`, keep any usable cached pictures and recover missing images from the approved `Draft-original.pptx`. Save only a complete, verified copy as `Draft-offline.pptx`. Ask it to report any unresolved pictures without visiting embedded links.
+
+Use the same workflow with DOCX and static PDF files. The [picture repair guide](asset-templates.md#repair-pictures-on-a-new-copy) covers approved replacements, issue IDs and supported formats. For an independent check, transfer only the finished file to a clean folder, re-audit it with web access disabled and compare its rendered pages to the approved source.
 
 ## Reproduce the checks
 

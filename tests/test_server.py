@@ -117,6 +117,12 @@ class Protocol(unittest.IsolatedAsyncioTestCase):
                     {
                         "micromanager_demo",
                         "score_observation",
+                        "review_asset",
+                        "audit_pictures",
+                        "recommend_pictures",
+                        "plan_asset",
+                        "pptx_workspace",
+                        "review_pptx",
                         "inspect_pptx",
                         "compare_pptx",
                         "runtime_info",

@@ -1,5 +1,9 @@
 # Distribution and marketplace checklist
 
+[Source setup and tool access](source-preview.md) · [Photo quality study](photo-study.html)
+
+Keep source-only features separate from the published prerelease. Do not overwrite an existing wheel, model pin or release tag.
+
 GitHub Releases distributes the MCP, configuration and skills. [Hugging Face](https://huggingface.co/tablinum) hosts the five model repositories. The [Office preview](cookbook.md) pins model revisions and digests. Use preview.json or preview.toml from the settings ZIP for Office. The original plugin and remaining configurations use stable PowerPoint. A public GitHub release does not imply acceptance into a directory.
 
 | Channel | Route |

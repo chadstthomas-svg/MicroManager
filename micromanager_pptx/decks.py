@@ -3,6 +3,8 @@
 import os
 import re
 from collections import Counter
+from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 from posixpath import normpath
 from zipfile import BadZipFile, ZipFile
@@ -16,21 +18,80 @@ R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 MIB = 1024**2
 
 
-def read_deck(name):
+def folder():
+    root = Path(os.getenv("MICROMANAGER_DIR", "~/MicroManager")).expanduser()
+    if (
+        not root.is_absolute()
+        or root.is_symlink()
+        or getattr(root, "is_junction", lambda: False)()
+    ):
+        raise ValueError("Choose an absolute local MicroManager folder.")
+    return root.resolve()
+
+
+def validate_filename(name):
     if not re.fullmatch(
         r"[^/\\:\x00-\x1f]{1,200}\.pptx", name, re.IGNORECASE
     ) or getattr(os.path, "isreserved", lambda s: Path(s).is_reserved())(name):
-        raise ValueError("Use a simple .pptx filename in the configured folder.")
-    root = Path(os.getenv("MICROMANAGER_DIR", "~/MicroManager")).expanduser().resolve()
-    path = root / name
-    if path.is_symlink() or path.resolve().parent != root or not path.is_file():
         raise ValueError(
-            "Deck missing or outside the review folder. Check MICROMANAGER_DIR."
+            "Use a simple .pptx filename. Call pptx_workspace for permitted inputs."
         )
-    if path.stat().st_size > 64 * MIB:
+
+
+def grant():
+    configured = os.getenv("MICROMANAGER_PPTX_FILE", "")
+    expected = os.getenv("MICROMANAGER_PPTX_SHA256", "")
+    if (
+        configured
+        and Path(configured).is_absolute()
+        and re.fullmatch("[0-9a-fA-F]{64}", expected)
+    ):
+        return Path(configured), expected.lower()
+    return None, None
+
+
+def load_bytes(name):
+    # Match by lexical path before accessing the filesystem. Never probe an unapproved path.
+    root = folder()
+    external, expected = grant()
+    p = Path(name)
+    validate_filename(p.name if p.is_absolute() else name)
+    pinned = external is not None and p in (external, Path(external.name))
+    if pinned:
+        path = external
+    elif not p.is_absolute() or p.parent == root:
+        path = root / p.name
+    else:
+        raise ValueError(
+            f"File outside the approved scope. Call pptx_workspace. Select the exact file in the launcher or use {root}. Never search settings or copy files on your own."
+        )
+    if (
+        path.is_symlink()
+        or not path.is_file()
+        or path.stat().st_nlink != 1
+        or path.resolve().parent != (external.parent.resolve() if pinned else root)
+    ):
+        raise ValueError(
+            f"Deck unavailable. Call pptx_workspace. Use an approved .pptx or a file in {root}."
+        )
+    with path.open("rb") as handle:
+        data = handle.read(64 * MIB + 1)
+    if len(data) > 64 * MIB:
         raise ValueError("Deck exceeds 64 MiB.")
+    if pinned and sha256(data).hexdigest() != expected:
+        raise ValueError(
+            "The approved deck changed. Ask for approval of the new version."
+        )
+    return data
+
+
+def read_deck(name):
+    return parse_bytes(load_bytes(name))
+
+
+def parse_bytes(data):
     try:
-        with ZipFile(path) as z:
+        with ZipFile(BytesIO(data)) as z:
             return parse(z)
     except (
         BadZipFile,
@@ -99,8 +160,11 @@ def parse(z):
 
 
 def inspect_pptx(draft: str) -> dict[str, object]:
-    """Inventory a named local .pptx in the review folder. Returns counts, hidden and text-free slides only."""
-    rows = read_deck(draft)
+    """Counts only. Prefer review_pptx for evaluation. Call pptx_workspace for approved paths."""
+    return inventory(read_deck(draft))
+
+
+def inventory(rows):
     return {
         "slides": len(rows),
         "tree_used": False,
@@ -117,7 +181,10 @@ def inspect_pptx(draft: str) -> dict[str, object]:
 
 def compare_pptx(approved: str, draft: str) -> dict[str, object]:
     """Compare two named local .pptx revisions by slide ID. Flags text, counts, visibility and order. No visual or chart data checks."""
-    before, after = read_deck(approved), read_deck(draft)
+    return compare_rows(read_deck(approved), read_deck(draft))
+
+
+def compare_rows(before, after):
     changes = []
     for key, (index, text, counts) in after.items():
         if key not in before:
