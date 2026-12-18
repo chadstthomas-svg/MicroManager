@@ -274,6 +274,23 @@ def candidate(kind, source, section, images, metrics, styles=None):
             score += 5
             continue
         if kind == "pptx":
+            # Give illustrated summaries the largest legible body that still fits.
+            if page.get("fresh") and section.images and slot["role"] == "body":
+                for size in (21, 19, 17):
+                    if (
+                        ppt_fit(
+                            text,
+                            slot["w"],
+                            slot["h"],
+                            size,
+                            slot["face"],
+                            slot["bold"],
+                            metrics,
+                        )[0]
+                        <= 1
+                    ):
+                        slot["size"] = size
+                        break
             ratio, approx = ppt_fit(
                 text,
                 slot["w"],

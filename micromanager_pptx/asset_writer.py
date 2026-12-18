@@ -89,6 +89,8 @@ def ppt(pages, template):
     p.slide_width, p.slide_height = Pt(width), Pt(height)
     for layout, section in pages:
         slide = p.slides.add_slide(p.slide_layouts[6])
+        if layout.get("hide_slide"):
+            slide._element.set("show", "0")
         bg = layout["background"]
         fill = slide.background.fill
         fill.solid()
@@ -176,6 +178,10 @@ def ppt(pages, template):
                     run.font.color.rgb = RGBColor.from_string(
                         ink(color) if role == "media" else slot["fg"]
                     )
+        if not template and ("matrix" in layout or "plot" in layout):
+            from .data_brief import add_objects
+
+            add_objects(slide, layout, section)
     out = io.BytesIO()
     p.save(out)
     return switch(out.getvalue(), "pptx", True) if template else out.getvalue()

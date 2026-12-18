@@ -20,6 +20,7 @@ micromanager-template = "micromanager_pptx.assets:choose_template"
 micromanager-view = "micromanager_pptx.lifecycle:desktop"
 
 [project.optional-dependencies]
+governance = ["cryptography>=44"]
 assets = ["python-docx>=1.2,<2","openpyxl>=3.1.5,<4","reportlab>=4.4,<6","python-pptx>=1.0.2,<2","pypdf>=7.4.1,<8","pypdfium2>=5.15.2,<6","Pillow>=12.2,<14"]
 slides = ["python-pptx>=1.0.2,<2", "Pillow>=12.2,<14", "pywin32>=310; sys_platform == 'win32'"]
 observer = ["opencv-python-headless>=4.10,<5", "numpy>=1.26,<3"]

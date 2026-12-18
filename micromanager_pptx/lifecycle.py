@@ -7,6 +7,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -60,10 +61,40 @@ def snapshot(root, name):
     ):
         raise Stop("File unavailable or linked")
     with p.open("rb") as f:
-        result = f.read(32 * 1024**2 + 1)
-    if not 0 < len(result) <= 32 * 1024**2:
-        raise Stop("File size limit")
+        size = os.fstat(f.fileno()).st_size
+        if not 0 < size <= 32 * 1024**2:
+            raise Stop("File size limit")
+        result = f.read(size + 1)
+    if len(result) != size:
+        raise Stop("File changed during reading")
     return result
+
+
+def publish_copy(path, data, recheck):
+    """Expose a verified complete file or leave the requested name available."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            dir=path.parent, prefix=".mm-", suffix=".tmp", delete=False
+        ) as handle:
+            temporary = Path(handle.name)
+            if handle.write(data) != len(data):
+                raise OSError("Short write")
+            handle.flush()
+            os.fsync(handle.fileno())
+        if snapshot(temporary.parent, temporary.name) != data:
+            raise Stop("Staged copy changed")
+        recheck()
+        if os.name == "nt":
+            # Windows rename fails on an existing destination. Never use replace.
+            os.rename(temporary, path)
+        else:
+            os.link(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+    if snapshot(path.parent, path.name) != data:
+        raise Stop("Output changed after verification")
 
 
 def extract(data, ext):
