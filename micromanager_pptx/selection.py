@@ -259,7 +259,7 @@ def check(
     unquoted = [
         r.quote
         for r in requirements
-        if (request or profile) and norm(r.quote) not in source + " " + records.text
+        if norm(r.quote) not in source + " " + records.text
     ]
     out: dict[str, Any] = {"need": need, "candidates": rows, "passing": passing}
     if unquoted:

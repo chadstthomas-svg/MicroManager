@@ -152,6 +152,14 @@ class Selection(unittest.TestCase):
         self.assertTrue(out["ready"])
         self.assertEqual(out["lowest"], ["r3"])
 
+    def test_quotes_are_checked_without_a_request_or_profile(self):
+        out = check(
+            self.records, "room", [need("seats", ">=", 2, "a quote nobody wrote")],
+            ["r1"], None, None, None, "",
+        )
+        self.assertEqual(out["not_found_in_sources"], ["a quote nobody wrote"])
+        self.assertFalse(out["ready"])
+
     def test_formats(self):
         for name, text in (
             ("a.csv", "sku_id,kind,price\nx1,Hard,3\nx2,Soft,\n"),
