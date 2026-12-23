@@ -79,6 +79,7 @@ class Records:
 
     def __init__(self):
         self.by_id: dict[str, dict] = {}
+        self.links: set[str] = set()
         self.text = ""
 
     def add_text(self, text: str, name: str = "") -> None:
@@ -103,14 +104,17 @@ class Records:
             for item in value:
                 self.add(item)
         elif isinstance(value, dict):
-            ids = [
-                str(v)
+            ids = {
+                k: str(v)
                 for k, v in value.items()
                 if is_id(k) and isinstance(v, (str, int))
-            ]
-            # A row with one ID describes that record. With several it is a link between records.
-            if len(ids) == 1:
-                self.by_id.setdefault(ids[0], {}).update(flatten(value))
+            }
+            # `id` names the record itself. Without it, several IDs are a link between records.
+            own = ids.get("id") or (next(iter(ids.values())) if len(ids) == 1 else None)
+            if own:
+                self.by_id.setdefault(own, {}).update(flatten(value))
+            else:
+                self.links.update(ids.values())
             for item in value.values():
                 if isinstance(item, (dict, list)):
                     self.add(item)
@@ -199,9 +203,12 @@ def check(
     for ident in dict.fromkeys(str(c) for c in candidates):
         record = records.by_id.get(ident)
         if record is None:
-            rows.append(
-                {"id": ident, "result": "unknown", "why": ["no record with this ID"]}
+            why = (
+                "only found in rows with several IDs and no `id` field"
+                if ident in records.links
+                else "no record with this ID"
             )
+            rows.append({"id": ident, "result": "unknown", "why": [why]})
             continue
         result, why = "pass", []
         for rule in requirements:

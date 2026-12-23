@@ -48,4 +48,4 @@ A field the profile contradicts, such as a Twin bed for someone who prefers Quee
 - It shows that a decision is missing. The caller still makes it, and can make it badly.
 - Records and profiles are linked by field names. If the names have nothing in common, the whole profile is shown and the caller must draw the connection.
 - Free text such as names and descriptions is not compared. A difference found only there will not be raised.
-- Each record needs one field named `id` or ending in `_id`.
+- Each record needs a field named `id`, or exactly one field ending in `_id`. Other rows are reported as unknown.
