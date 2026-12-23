@@ -146,6 +146,20 @@ class Selection(unittest.TestCase):
             out = self.run_check([need("bed", op, value)], ids=("r1",))
             self.assertEqual(out["candidates"][0]["result"], "unknown", op)
 
+    def test_records_that_mention_other_ids(self):
+        self.records.add({"id": "r6", "type_id": "t1", "seats": 3})
+        self.records.add({"room_id": "r7", "guest_id": "g1", "seats": 3})
+        out = self.run_check([need("seats", ">=", 2)], ids=("r6", "r7", "t1", "zz"))
+        rows = {c["id"]: c for c in out["candidates"]}
+        self.assertEqual(rows["r6"]["result"], "pass")
+        for ident, words in (
+            ("r7", "several IDs"),
+            ("t1", "no record"),
+            ("zz", "no record"),
+        ):
+            self.assertEqual(rows[ident]["result"], "unknown")
+            self.assertIn(words, rows[ident]["why"][0])
+
     def test_works_without_a_profile(self):
         rules = [need("seats", ">=", 2), need("bed", "is", "Queen", "cheapest room")]
         out = self.run_check(rules, profile=None, ids=("r2", "r3"))
@@ -154,8 +168,14 @@ class Selection(unittest.TestCase):
 
     def test_quotes_are_checked_without_a_request_or_profile(self):
         out = check(
-            self.records, "room", [need("seats", ">=", 2, "a quote nobody wrote")],
-            ["r1"], None, None, None, "",
+            self.records,
+            "room",
+            [need("seats", ">=", 2, "a quote nobody wrote")],
+            ["r1"],
+            None,
+            None,
+            None,
+            "",
         )
         self.assertEqual(out["not_found_in_sources"], ["a quote nobody wrote"])
         self.assertFalse(out["ready"])
