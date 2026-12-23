@@ -51,6 +51,7 @@ def create_server(
     governed_audit=False,
     integrity=False,
     workbook_audit=False,
+    selections=False,
 ):
     if (
         sum(
@@ -64,11 +65,18 @@ def create_server(
                 governed_audit,
                 integrity,
                 workbook_audit,
+                selections,
             )
         )
         > 1
     ):
         raise ValueError("Choose one local capability")
+    if selections:
+        if http or os.getenv("MICROMANAGER_CREATE") not in (None, "0"):
+            raise ValueError("Use read-only stdio with creation disabled.")
+        from .selection import selection_server
+
+        return selection_server()
     if integrity:
         if http or os.getenv("MICROMANAGER_CREATE") != "1":
             raise ValueError("Use dedicated local stdio with approved copy creation")
@@ -245,6 +253,11 @@ def main():
         help="Verified workbook copies under a signed repair permit",
     )
     modes.add_argument(
+        "--selections",
+        action="store_true",
+        help="Check a choice between records, including what the request leaves unsaid",
+    )
+    modes.add_argument(
         "--workbook-audit",
         action="store_true",
         help="Signed multi-sheet formula and PivotTable checks",
@@ -324,4 +337,5 @@ def main():
         args.governed_audit,
         args.integrity,
         args.workbook_audit,
+        args.selections,
     ).run(transport="streamable-http" if args.http else "stdio")

@@ -27,6 +27,8 @@
 
 **[Compact PowerPoint workflow](docs/compact-powerpoint.md)** · The development build can create, verify or repair a deck from an approved JSON brief with native tables, line charts and column charts in one local call. Includes a one-tool MCP profile and selective rechecks. The [enterprise brief](docs/enterprise-powerpoint.md) adds explicit visibility, preservation of omitted fields, layout preferences and review of conflicting figures.
 
+**[Check a choice before acting on it](docs/selection.md)** · Compare options with their source records and show what the request leaves unsaid but the profile implies. Read-only, in the development build with `--selections`.
+
 **[Refresh figures from raw exports](docs/source-powerpoint.md)** · Levels 13–16 in the development build infer the brief from an existing PowerPoint, reconcile approved CSV and XLSX files, preserve unresolved cells and honor evidence-bound human decisions. Use the local `--source-pptx` profile. Bind the job and policy at the host for protected reports. See the [ZCode and Codex study](docs/source-powerpoint-study.md). The [client harness comparison and levels 17–20](docs/source-rules-study.md) cover alternate headers, stale narrative claims, linked totals and reusable local policies.
 
 **[Adaptive PowerPoint harness](docs/adaptive-harness.md)** · Levels 21–24 in the development build group one to four approved refreshes into a single call, verify repeat requests and save a detailed local receipt. See the [ZCode and Codex comparison](docs/adaptive-harness-study.md).
